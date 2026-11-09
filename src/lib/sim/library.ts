@@ -1,0 +1,180 @@
+/**
+ * Synthetic target and emitter library. All entries are invented, illustrative
+ * training profiles with round-number characteristics. They do not describe any
+ * real platform or emitter.
+ */
+import type { EmitterProfile, TargetProfile } from "@/lib/domain/types";
+
+export const LIBRARY_SCHEMA_VERSION = "lib-syn/1.0";
+
+export const TARGET_PROFILES: TargetProfile[] = [
+  {
+    id: "TP-FW-A",
+    name: "Synthetic fixed-wing A",
+    category: "fixed-wing",
+    description: "Medium fixed-wing aircraft profile with a moderate radar cross-section and steady cruise speed.",
+    rcsM2: 5,
+    speedRangeMps: [120, 260],
+    emitterId: null,
+    presets: ["SCN-01", "SCN-02", "SCN-03", "SCN-06"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-FW-B",
+    name: "Synthetic fixed-wing B (emitter)",
+    category: "fixed-wing",
+    description: "Fixed-wing profile carrying synthetic emitter EM-A, used to demonstrate PDW-style records.",
+    rcsM2: 8,
+    speedRangeMps: [140, 240],
+    emitterId: "EM-A",
+    presets: ["SCN-02", "SCN-03", "SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-RW-A",
+    name: "Synthetic rotary-wing A",
+    category: "rotary-wing",
+    description: "Slow, low-altitude rotary-wing profile with a small-to-moderate cross-section.",
+    rcsM2: 3,
+    speedRangeMps: [20, 70],
+    emitterId: null,
+    presets: ["SCN-02", "SCN-04"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-UAV-A",
+    name: "Synthetic small UAV A",
+    category: "small-uav",
+    description: "Small, slow, low cross-section profile. Prone to missed detections at range.",
+    rcsM2: 0.08,
+    speedRangeMps: [15, 45],
+    emitterId: null,
+    presets: ["SCN-05"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-SV-A",
+    name: "Synthetic surface vessel A (emitter)",
+    category: "surface-vessel",
+    description: "Large, slow surface profile carrying synthetic emitter EM-C.",
+    rcsM2: 200,
+    speedRangeMps: [4, 15],
+    emitterId: "EM-C",
+    presets: ["SCN-02", "SCN-04"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-FW-C",
+    name: "Synthetic fixed-wing C (agile emitter)",
+    category: "fixed-wing",
+    description: "Fixed-wing profile carrying synthetic emitter EM-B, which uses frequency hopping and LFM pulses.",
+    rcsM2: 4,
+    speedRangeMps: [150, 280],
+    emitterId: "EM-B",
+    presets: ["SCN-06", "SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-FW-D",
+    name: "Synthetic fixed-wing D (uncatalogued emitter)",
+    category: "fixed-wing",
+    description: "Fixed-wing profile carrying synthetic emitter EM-D, which is deliberately missing from the ES identification library.",
+    rcsM2: 6,
+    speedRangeMps: [140, 240],
+    emitterId: "EM-D",
+    presets: ["SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "TP-FW-E",
+    name: "Synthetic fixed-wing E (strike, self-protection jammer)",
+    category: "fixed-wing",
+    description: "Fixed-wing profile used as a jamming platform in electronic-attack scenarios. The jammer is defined by the scenario.",
+    rcsM2: 5,
+    speedRangeMps: [180, 300],
+    emitterId: null,
+    presets: ["SCN-07"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+];
+
+export const EMITTER_PROFILES: EmitterProfile[] = [
+  {
+    id: "EM-A",
+    name: "Synthetic emitter A — fixed RF, unmodulated",
+    description: "Simple pulsed emitter: constant RF and PRI, short unmodulated pulses, circular scan.",
+    rfSetMHz: [9400],
+    priSequenceUs: [1000],
+    priJitter: 0,
+    pulseWidthUs: 0.8,
+    modulation: "none",
+    lfmBandwidthMHz: 0,
+    erpDbm: 80,
+    scanPeriodS: 2.5,
+    beamwidthDeg: 4,
+    sidelobeDb: -25,
+    presets: ["SCN-02", "SCN-03", "SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "EM-B",
+    name: "Synthetic emitter B — agile RF, LFM",
+    description: "Pulse-to-pulse RF hopping over five channels, staggered PRI, linear-FM chirped pulses.",
+    rfSetMHz: [5560, 5580, 5600, 5620, 5640],
+    priSequenceUs: [400, 450, 500],
+    priJitter: 0,
+    pulseWidthUs: 10,
+    modulation: "lfm",
+    lfmBandwidthMHz: 5,
+    erpDbm: 84,
+    scanPeriodS: 4,
+    beamwidthDeg: 3,
+    sidelobeDb: -28,
+    presets: ["SCN-06"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "EM-C",
+    name: "Synthetic emitter C — phase coded",
+    description: "Fixed RF with jittered PRI and Barker-13 phase-coded pulses, slow circular scan.",
+    rfSetMHz: [3050],
+    priSequenceUs: [1250],
+    priJitter: 0.05,
+    pulseWidthUs: 13,
+    modulation: "barker13",
+    lfmBandwidthMHz: 0,
+    erpDbm: 78,
+    scanPeriodS: 6,
+    beamwidthDeg: 5,
+    sidelobeDb: -22,
+    presets: ["SCN-02", "SCN-04", "SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+  {
+    id: "EM-D",
+    name: "Synthetic emitter D — not in the ES library",
+    description: "Fixed RF close to EM-A but with longer pulses and a different PRI. It is excluded from the ES identification library, so ES can measure it but not identify it.",
+    rfSetMHz: [9450],
+    priSequenceUs: [800],
+    priJitter: 0,
+    pulseWidthUs: 3,
+    modulation: "none",
+    lfmBandwidthMHz: 0,
+    erpDbm: 80,
+    scanPeriodS: 3,
+    beamwidthDeg: 4,
+    sidelobeDb: -24,
+    esCatalogued: false,
+    presets: ["SCN-08"],
+    schemaVersion: LIBRARY_SCHEMA_VERSION,
+  },
+];
+
+export function findTargetProfile(id: string, extra: TargetProfile[] = []): TargetProfile | undefined {
+  return TARGET_PROFILES.find((p) => p.id === id) ?? extra.find((p) => p.id === id);
+}
+
+export function findEmitter(id: string | null, extra: EmitterProfile[] = []): EmitterProfile | undefined {
+  if (!id) return undefined;
+  return EMITTER_PROFILES.find((p) => p.id === id) ?? extra.find((p) => p.id === id);
+}

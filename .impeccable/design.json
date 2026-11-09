@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-09T00:00:00Z",
+  "title": "Design System: Radar Sim Eğitim",
+  "extensions": {
+    "colorMeta": {
+      "contour-sienna": { "role": "primary", "displayName": "Contour Sienna", "canonical": "#8f441f", "dark": "#e3895a", "source": "--color-accent", "tonalRamp": ["#f1e2d6", "#c99576", "#a5532a", "#8f441f", "#84401f"] },
+      "contour-sienna-deep": { "role": "primary", "displayName": "Contour Sienna, Deep", "canonical": "#84401f", "dark": "#f2a57a", "source": "--color-accent-strong" },
+      "contour-sienna-wash": { "role": "primary", "displayName": "Sienna Wash", "canonical": "#f1e2d6", "dark": "#3b2619", "source": "--color-accent-dim" },
+      "on-sienna": { "role": "primary", "displayName": "Paper on Sienna", "canonical": "#fbf8f3", "dark": "#1a120c", "source": "--color-on-accent" },
+      "hydro-blue": { "role": "secondary", "displayName": "Hydrographic Blue", "canonical": "#1f6fb2", "dark": "#72b1e6", "source": "--color-select, --scope-confirmed, --chart-1" },
+      "woodland-green": { "role": "tertiary", "displayName": "Woodland Green", "canonical": "#2f6e33", "dark": "#85c07a", "source": "--color-ok" },
+      "road-ochre": { "role": "tertiary", "displayName": "Road Ochre", "canonical": "#8a5b00", "dark": "#e2b452", "source": "--color-warn" },
+      "road-ochre-wash": { "role": "tertiary", "displayName": "Ochre Wash", "canonical": "#f4e7c6", "dark": "#3a2e14", "source": "--color-warn-dim" },
+      "loss-red": { "role": "tertiary", "displayName": "Loss Red", "canonical": "#b3261e", "dark": "#f08074", "source": "--color-err" },
+      "loss-red-wash": { "role": "tertiary", "displayName": "Red Wash", "canonical": "#f7dedb", "dark": "#3e1e1a", "source": "--color-err-dim" },
+      "boundary-violet": { "role": "tertiary", "displayName": "Boundary Violet (truth)", "canonical": "#6a3f93", "dark": "#bba0e2", "source": "--color-truth" },
+      "es-bearing": { "role": "tertiary", "displayName": "ES Magenta", "canonical": "#b02a7c", "dark": "#e07ab8", "source": "--scope-es" },
+      "map-paper": { "role": "neutral", "displayName": "Map Paper", "canonical": "#edf0ea", "dark": "#151613", "source": "--color-bg", "tonalRamp": ["#fafbf8", "#f6f8f3", "#edf0ea", "#e4e8e0", "#dfe3da", "#d4d9cf", "#b4b7a9"] },
+      "sheet-surface": { "role": "neutral", "displayName": "Printed Surface", "canonical": "#f6f8f3", "dark": "#1b1c18", "source": "--color-surface" },
+      "sheet-raised": { "role": "neutral", "displayName": "Raised Step", "canonical": "#e4e8e0", "dark": "#24251f", "source": "--color-raised" },
+      "sheet-overlay": { "role": "neutral", "displayName": "Floating Sheet", "canonical": "#fafbf8", "dark": "#2a2b24", "source": "--color-overlay" },
+      "sheet-hover": { "role": "neutral", "displayName": "Hover", "canonical": "#dfe3da", "dark": "#2d2e27", "source": "--color-hover" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#d4d9cf", "dark": "#30312a", "source": "--color-line" },
+      "rule-strong": { "role": "neutral", "displayName": "Strong Rule", "canonical": "#b4b7a9", "dark": "#4a4c41", "source": "--color-line-strong" },
+      "map-ink": { "role": "neutral", "displayName": "Map Ink", "canonical": "#1d201d", "dark": "#e8e7de", "source": "--color-fg", "tonalRamp": ["#1d201d", "#4b5149", "#5c6259"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#4b5149", "dark": "#b9baad", "source": "--color-muted" },
+      "ink-faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "#5c6259", "dark": "#95978a", "source": "--color-faint" },
+      "woodland-rail": { "role": "neutral", "displayName": "Woodland Rail", "canonical": "#dbe5cf", "dark": "#1d2419", "source": "--color-rail" },
+      "rail-ink": { "role": "neutral", "displayName": "Rail Ink", "canonical": "#273024", "dark": "#d3dccb", "source": "--color-rail-ink" },
+      "rail-muted": { "role": "neutral", "displayName": "Rail Muted", "canonical": "#4a5843", "dark": "#9eab95", "source": "--color-rail-muted" },
+      "rail-active": { "role": "neutral", "displayName": "Rail Active", "canonical": "#f4f6ef", "dark": "#2b3527", "source": "--color-rail-active" },
+      "scope-paper": { "role": "neutral", "displayName": "Scope Paper", "canonical": "#f5f7f2", "dark": "#10110e", "source": "--color-scope, --scope-ground" },
+      "contour-ring": { "role": "primary", "displayName": "Contour Ring", "canonical": "#c99576", "dark": "#5c4231", "source": "--scope-ring" },
+      "contour-ring-index": { "role": "primary", "displayName": "Index Contour", "canonical": "#a5532a", "dark": "#9a6640", "source": "--scope-ring-index, --scope-sweep" },
+      "terrain-hatch": { "role": "tertiary", "displayName": "Terrain Hatch", "canonical": "#4f7a3a", "dark": "#7fa86e", "source": "--scope-mask" },
+      "jamming-stipple": { "role": "neutral", "displayName": "Jamming Stipple", "canonical": "#4b5149", "dark": "#c4c6b8", "source": "--scope-jam" }
+    },
+    "scopeInks": {
+      "note": "Canvas inks in src/app/globals.css, read by RadarScope through getComputedStyle; light / dark.",
+      "ground": ["#f5f7f2", "#10110e"],
+      "outside": ["#e9ece5", "#151613"],
+      "ring": ["#c99576", "#5c4231"],
+      "ring-index": ["#a5532a", "#9a6640"],
+      "ring-label": ["#84401f", "#b48a68"],
+      "spoke": ["#e4e4da", "#1f201b"],
+      "tick": ["#1d201d", "#9a9b8f"],
+      "bearing": ["#1d201d", "#c9c9bd"],
+      "boundary": ["#1d201d", "#77796d"],
+      "sweep": ["#a5532a", "#e3895a"],
+      "det": ["#3a3f38", "#cfd0c3"],
+      "det-new": ["#a86c00", "#e2b452"],
+      "tentative": ["#6c7266", "#9a9c90"],
+      "confirmed": ["#1f6fb2", "#72b1e6"],
+      "coasting": ["#a86c00", "#e2b452"],
+      "lost": ["#b3261e", "#f08074"],
+      "truth": ["#6a3f93", "#bba0e2"],
+      "select": ["#1d201d", "#ffffff"],
+      "label": ["#1d201d", "#e0dfd4"],
+      "clutter": ["#b07a14", "#c99a3c"],
+      "mask": ["#4f7a3a", "#7fa86e"],
+      "jam": ["#4b5149", "#c4c6b8"],
+      "es": ["#b02a7c", "#e07ab8"],
+      "site": ["#1d201d", "#e8e7de"]
+    },
+    "chartSeries": {
+      "note": "Map inks in a fixed order; light / dark.",
+      "chart-1": ["#1f6fb2", "#72b1e6"],
+      "chart-2": ["#8f441f", "#e3895a"],
+      "chart-3": ["#6a3f93", "#bba0e2"],
+      "chart-4": ["#3f7a3a", "#85c07a"],
+      "chart-5": ["#a86c00", "#e2b452"],
+      "grid": ["#e2e3d9", "#26271f"],
+      "frame": ["#c4c6b9", "#3d3f35"],
+      "tick": ["#4b5149", "#a9ab9e"],
+      "cursor": ["#1d201d", "#e8e7de"]
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page title in the page header; one per page." },
+      "panel-title": { "displayName": "Panel title", "purpose": "The heading that, with the strong rule above it, makes a panel." },
+      "sheet-title": { "displayName": "Sheet title", "purpose": "Scenario name in the top bar, over the collar line." },
+      "section-title": { "displayName": "Section title", "purpose": "Rail and dock section headings; rail wordmark." },
+      "body": { "displayName": "Body", "purpose": "Running text; descriptions capped at 70ch; tabular figures app-wide." },
+      "body-small": { "displayName": "Body small", "purpose": "Controls, tables, hints, callouts." },
+      "caption": { "displayName": "Caption", "purpose": "KV keys, units, badges, tooltips. The size floor (12 px)." },
+      "collar": { "displayName": "Collar", "purpose": "Collar line, scale bar figures, legend, cursor readout, rail group headings." },
+      "data-value": { "displayName": "Data value", "purpose": "Values in key-value lists and the playback clock." },
+      "mono": { "displayName": "Mono", "purpose": "Keycaps, counts, JSON, canvas tooltips." }
+    },
+    "fonts": {
+      "delivery": "Bundled via @fontsource (imported in src/app/layout.tsx); offline deployment, no web fonts or CDNs.",
+      "families": [
+        { "family": "Barlow", "weights": [400, 500, 600] },
+        { "family": "Barlow Semi Condensed", "weights": [400, 500, 600] }
+      ]
+    },
+    "shadows": [
+      { "name": "float-popover", "value": "var(--shadow-float)", "light": "0 6px 18px rgba(29,32,29,0.16)", "dark": "0 8px 24px rgba(0,0,0,0.45)", "purpose": "Scope toolbar popovers (layers, display)." },
+      { "name": "float-lg", "value": "Tailwind shadow-lg", "purpose": "Tooltips (term, scope) and toasts." },
+      { "name": "float-xl", "value": "Tailwind shadow-xl", "purpose": "Dialogs and the global search list." }
+    ],
+    "focus": { "value": "outline: 2px solid var(--color-accent); outline-offset: 1px; border-radius: 2px", "purpose": "Global :focus-visible ring." },
+    "motion": [
+      { "name": "colors", "value": "Tailwind transition-colors (150ms, cubic-bezier(0.4, 0, 0.2, 1))", "purpose": "Hover and active colour changes on buttons, tabs, nav items." },
+      { "name": "disclosure", "value": "transition-transform on chevrons (rotate 180deg)", "purpose": "Popover and collapsible chevrons." },
+      { "name": "reduced", "value": "0.001ms", "purpose": "prefers-reduced-motion or html[data-motion=reduce] collapses all animation and transition durations." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "purpose": "Collar line shows the seed." },
+      { "name": "md", "value": "768px", "purpose": "Global search appears in the top bar." },
+      { "name": "lg", "value": "1024px", "purpose": "Live Radar splits into scope and right column." },
+      { "name": "rail-fold", "value": "1280px", "purpose": "Below this the navigation rail folds to icons." },
+      { "name": "2xl", "value": "1536px", "purpose": "Playback bar shows its secondary hint text." }
+    ],
+    "grid": { "unit": "4px", "controlHeights": ["28px", "32px", "36px", "48px"], "railWidths": ["224px", "48px"] }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid sienna action in view (start/resume on Live Radar).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Sürdür</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border:1px solid transparent; border-radius:4px; font:600 14px/20px Barlow, system-ui, sans-serif; transition:background-color .15s; } .ds-btn-primary { background:#8f441f; color:#fbf8f3; } .ds-btn-primary:hover { background:#84401f; } .ds-btn:focus-visible { outline:2px solid #8f441f; outline-offset:1px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default button: printed surface, strong-rule border, ink text.",
+      "html": "<button class=\"ds-btn2\">Kaydet</button>",
+      "css": ".ds-btn2 { display:inline-flex; align-items:center; height:32px; padding:0 12px; border:1px solid #b4b7a9; border-radius:4px; background:#f6f8f3; color:#1d201d; font:400 14px/20px Barlow, system-ui, sans-serif; } .ds-btn2:hover { background:#dfe3da; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A rule and a heading, never a box.",
+      "html": "<section class=\"ds-panel\"><h2>Önerilen senaryo</h2><p>Panel içeriği kurallarla ayrılır.</p></section>",
+      "css": ".ds-panel { border-top:1px solid rgba(180,183,169,.7); padding-top:12px; font:400 14px/20px Barlow, system-ui, sans-serif; color:#1d201d; background:#edf0ea; } .ds-panel h2 { margin:0 0 8px; font:600 18px/1.25 Barlow, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Underline tabs; the selected tab carries a 2 px sienna rule.",
+      "html": "<div class=\"ds-tabs\"><button class=\"on\">Brifing</button><button>Anladığını sına</button><button>İzler <span>2</span></button></div>",
+      "css": ".ds-tabs { display:flex; gap:2px; font:400 14px Barlow, system-ui, sans-serif; } .ds-tabs button { height:36px; padding:0 10px; border:0; border-bottom:2px solid transparent; background:none; color:#4b5149; } .ds-tabs button.on { border-bottom-color:#8f441f; color:#1d201d; } .ds-tabs span { font:12px ui-monospace, monospace; background:#e4e8e0; color:#5c6259; border-radius:4px; padding:0 4px; }"
+    },
+    {
+      "name": "Rail Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Woodland rail navigation; active item lifts with a sienna label.",
+      "html": "<nav class=\"ds-rail\"><p>Simüle et</p><a class=\"on\">Canlı Radar</a><a>Senaryo Laboratuvarı</a></nav>",
+      "css": ".ds-rail { background:#dbe5cf; color:#273024; padding:8px 0; width:224px; font:400 14px Barlow, system-ui, sans-serif; } .ds-rail p { margin:0; padding:4px 16px 2px; font:600 13px 'Barlow Semi Condensed', Barlow, sans-serif; color:#4a5843; } .ds-rail a { display:flex; align-items:center; height:30px; margin:0 8px; padding:0 8px; border-radius:4px; } .ds-rail a.on { background:#f4f6ef; color:#84401f; font-weight:600; }"
+    },
+    {
+      "name": "Sheet Header",
+      "kind": "custom",
+      "refersTo": "top-bar",
+      "description": "Scenario name over the collar line; status as plain ink in its state colour.",
+      "html": "<header class=\"ds-head\"><p class=\"t\">Gürültü Karıştırması ve Karıştırmayı Aşma</p><p class=\"c\">SCN-07 · tohum 7707 · <b>Duraklatıldı</b></p></header>",
+      "css": ".ds-head { height:48px; padding:0 16px; display:flex; flex-direction:column; justify-content:center; background:#f6f8f3; border-bottom:1px solid #d4d9cf; } .ds-head p { margin:0; } .ds-head .t { font:600 17px/1.25 Barlow, system-ui, sans-serif; color:#1d201d; } .ds-head .c { font:400 13px/18px 'Barlow Semi Condensed', Barlow, sans-serif; color:#4b5149; font-variant-numeric:tabular-nums; } .ds-head .c b { color:#8a5b00; }"
+    },
+    {
+      "name": "Callout",
+      "kind": "card",
+      "refersTo": "callout-warn",
+      "description": "The one inline bordered note allowed inside a panel.",
+      "html": "<div class=\"ds-callout\"><strong>Henüz üretilmedi</strong><div>Bu nesne görüntülenen adımda yok.</div></div>",
+      "css": ".ds-callout { border:1px solid rgba(138,91,0,.4); background:#f4e7c6; color:#8a5b00; border-radius:4px; padding:8px 12px; font:400 13px/18px Barlow, system-ui, sans-serif; } .ds-callout div { color:rgba(29,32,29,.8); margin-top:2px; }"
+    },
+    {
+      "name": "Scale Bar",
+      "kind": "custom",
+      "refersTo": "collar",
+      "description": "Two-tone collar scale bar, one segment per ring step, graduated beneath.",
+      "html": "<span class=\"ds-scale\"><span><i></i><i></i><i></i><i></i></span><em>0 10 20 30 40 km</em></span>",
+      "css": ".ds-scale { display:inline-flex; flex-direction:column; gap:4px; font:400 13px 'Barlow Semi Condensed', Barlow, sans-serif; color:#4b5149; } .ds-scale > span { display:flex; height:6px; border:1px solid #1d201d; width:136px; } .ds-scale i { flex:1; } .ds-scale i:nth-child(odd) { background:#1d201d; } .ds-scale i:nth-child(even) { background:#f6f8f3; } .ds-scale em { font-style:normal; word-spacing:14px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night-Capable Map Sheet",
+    "overview": "The workstation is printed like an HGK 1:25.000 topographic map sheet. Light theme is the sheet: map paper, map ink, contour sienna as the one working accent and hydrographic blue for what moves. Dark theme is the same sheet at night, warm charcoal-olive with inks lifted, never navy. The scope is drawn as a map: contour rings with an index contour every fifth, bearings on the neat line, hatched terrain masks, stippled jamming, and a collar with a two-tone scale bar, key and cursor readout. Structure comes from rules and margins, hierarchy from scale contrast, and every label is sentence case at a real size.",
+    "keyCharacteristics": [
+      "Map paper and map ink; a warm charcoal night sheet, never navy.",
+      "One working accent (contour sienna); hydro blue for tracks and linked items.",
+      "Rules and margins instead of boxes; flat at rest, shadows only on floating layers.",
+      "Barlow lettering; Barlow Semi Condensed for collar and data; tabular figures.",
+      "Scope drawn as a map sheet with a collar.",
+      "Offline: fonts bundled, no CDNs."
+    ],
+    "rules": [
+      { "name": "The One Working Ink Rule", "body": "Contour sienna is the only accent; its solid fill is reserved for the single primary action in view.", "section": "colors" },
+      { "name": "The Night Sheet Rule", "body": "Dark theme is warm charcoal-olive paper with lifted inks. No navy, no teal, no glow.", "section": "colors" },
+      { "name": "The Not By Colour Alone Rule", "body": "Every state ink travels with a shape or dash.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "Sentence case at real sizes; no uppercase transforms, no positive tracking, nothing below 12 px.", "section": "typography" },
+      { "name": "The Collar Line Rule", "body": "Identifiers and status in the semi-condensed cut, joined by middle dots; only the status takes its state ink.", "section": "typography" },
+      { "name": "The Turkish First Rule", "body": "Turkish primary, English secondary; data contracts stay English; fixed terms görev, iz, yayıcı, karıştırıcı, ED/ET/EK/EH, tohum.", "section": "typography" },
+      { "name": "The True Length Rule", "body": "Durations, spans and scales are drawn at their true length on their axis.", "section": "layout" },
+      { "name": "The Labelled Once Rule", "body": "Each fact appears in one place on a view.", "section": "layout" },
+      { "name": "The Flat Sheet Rule", "body": "Nothing docked to the page casts a shadow; only floating, dismissible layers do.", "section": "elevation" },
+      { "name": "The Rules Not Boxes Rule", "body": "A panel is a rule and a heading; no bordered container holds another.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use contour sienna as the only accent, and its solid fill for exactly one primary action per view.",
+      "Do separate regions with the two rule weights and real-size headings.",
+      "Do set identifiers, readouts and values in Barlow Semi Condensed with tabular figures.",
+      "Do pair every state ink with a shape or dash.",
+      "Do draw durations, spans and scales at their true length.",
+      "Do read scope and chart inks from the --scope-* and --chart-* variables.",
+      "Do keep spacing and control heights on the 4 px unit."
+    ],
+    "donts": [
+      "Don't use navy grounds, teal accents or glows.",
+      "Don't nest a bordered box inside a bordered box.",
+      "Don't use uppercase labels, small tracked capitals or text below 12 px.",
+      "Don't label the same fact twice on one view.",
+      "Don't put a shadow on anything docked to the page.",
+      "Don't load web fonts or CDN assets."
+    ]
+  }
+}

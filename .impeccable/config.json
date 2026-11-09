@@ -1,0 +1,45 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-09T20:02:46.774Z",
+        "reason": "Claude: spent decision sketch, not shipped; drawn as a skeleton by the decision page"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-09T20:02:46.794Z",
+        "reason": "Claude: spent decision sketch, not shipped"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-11-09T20:02:46.812Z",
+        "reason": "Claude: the canon card depicts the generic category standard on purpose; not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html",
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-09T20:19:40.689Z",
+        "reason": "Claude: spent decision sketches showing rejected/alternative directions; fonts differ from DESIGN.md by design; not shipped"
+      }
+    ]
+  }
+}

@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code: personal settings and local runtime state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+# impeccable launcher downloads its platform binary on first run
+.claude/skills/impeccable/scripts/bin/
