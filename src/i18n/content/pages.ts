@@ -16,8 +16,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Resume an investigation without losing context.", "See which concepts you have not practised yet."],
     },
     tr: {
-      intent: "Kaldığın yeri ve sırada ne çalışman gerektiğini gösteren başlangıç noktası.",
-      gains: ["Bir incelemeye bağlamı kaybetmeden devam etmek.", "Henüz çalışmadığın kavramları görmek."],
+      intent: "Kaldığınız yeri ve sırada neyi çalışmanız gerektiğini gösteren başlangıç sayfası.",
+      gains: ["Bir incelemeye bağlamı kaybetmeden kaldığınız yerden devam etmek.", "Henüz çalışmadığınız kavramları görmek."],
     },
   },
   "/learn/paths": {
@@ -26,8 +26,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Learn the domain in a sequence where each step builds on the previous one.", "Pick the path that matches your role: tracking, integration or signal data."],
     },
     tr: {
-      intent: "Üzerinde çalıştığın kod türüne göre gruplanmış; senaryolar, sayfalar ve kavramlar arasında sıralı rotalar.",
-      gains: ["Alanı, her adımın bir öncekinin üzerine kurulduğu bir sırayla öğrenmek.", "Rolüne uyan yolu seçmek: iz takibi, entegrasyon ya da sinyal verisi."],
+      intent: "Senaryoları, sayfaları ve kavramları sıraya koyan, üzerinde çalıştığınız kodun türüne göre gruplanmış öğrenme rotaları.",
+      gains: ["Alanı, her adımın bir öncekine dayandığı bir sırayla öğrenmek.", "Rolünüze uyan yolu seçmek: iz takibi, entegrasyon ya da sinyal verisi."],
     },
   },
   "/learn/scenarios": {
@@ -36,8 +36,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Know before you start what each scenario teaches and how success is measured.", "Reproduce any run exactly from its seed."],
     },
     tr: {
-      intent: "Her biri radar işleme zincirinin tek bir davranışını yalıtmak için kurulmuş deterministik eğitim senaryoları.",
-      gains: ["Başlamadan önce her senaryonun ne öğrettiğini ve başarının nasıl ölçüldüğünü bilmek.", "Herhangi bir koşuyu tohumundan birebir yeniden üretmek."],
+      intent: "Her biri radar işleme zincirinin tek bir davranışını ayrı tutup göstermek üzere kurulmuş deterministik eğitim senaryoları.",
+      gains: ["Başlamadan önce her senaryonun ne öğrettiğini ve başarının nasıl ölçüldüğünü bilmek.", "Her koşumu tohum değerinden birebir yeniden üretebilmek."],
     },
   },
   "/glossary": {
@@ -46,8 +46,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Use the same words as radar and EW engineers.", "Map each term to the formula or record field behind it."],
     },
     tr: {
-      intent: "Kodda, kayıtlarda ve alan uzmanlarıyla konuşmalarda kullanılan terimler için ortak tanımlar.",
-      gains: ["Radar ve EH mühendisleriyle aynı dili kullanmak.", "Her terimi arkasındaki formül ya da kayıt alanıyla eşleştirmek."],
+      intent: "Kodda, kayıtlarda ve alan uzmanlarıyla yapılan görüşmelerde geçen terimlerin ortak tanımları.",
+      gains: ["Radar ve EH mühendisleriyle aynı terimleri kullanmak.", "Her terimi dayandığı formülle ya da kayıt alanıyla eşleştirmek."],
     },
   },
   "/simulate/live": {
@@ -56,8 +56,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Follow one object across every way it is represented.", "See cause and effect as the chain runs, then replay any moment."],
     },
     tr: {
-      intent: "Canlı tablo: tek bir oturum aynı anda ekran, tablolar, denetçi ve olay akışı üzerinden; karıştırma ve ED kerterizleri dahil.",
-      gains: ["Bir nesneyi temsil edildiği her biçimde takip etmek.", "Zincir çalışırken neden-sonucu görmek, sonra herhangi bir anı yeniden oynatmak."],
+      intent: "Oturumun canlı resmi: ekran, tablolar, denetçi ve olay akışı aynı anı birlikte gösterir; karıştırma ve ED kerterizleri de dahildir.",
+      gains: ["Bir nesneyi temsil edildiği her biçimde takip etmek.", "Zincir çalışırken neden-sonuç ilişkisini görmek, ardından istediğiniz anı yeniden oynatmak."],
     },
   },
 
@@ -67,8 +67,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Create a minimal reproduction for a behaviour you want to study.", "Produce deterministic test data with known truth."],
     },
     tr: {
-      intent: "Belirli bir hipotezi sınamak için sentetik hedefler, kargaşa, maskeler ve hatalarla kendi senaryonu kur.",
-      gains: ["İncelemek istediğin bir davranış için en küçük yeniden üretim örneğini oluşturmak.", "Gerçeği bilinen deterministik test verisi üretmek."],
+      intent: "Belirli bir hipotezi sınamak için sentetik hedefler, kargaşa, maskeler ve hatalarla kendi senaryonuzu kurun.",
+      gains: ["İncelemek istediğiniz davranışı yeniden üreten en sade örneği oluşturmak.", "Gerçek durumu bilinen deterministik test verisi üretmek."],
     },
   },
   "/simulate/config": {
@@ -77,8 +77,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Connect each setting to what it changes: detection range, false alarms, resolution, confirmation delay, burn-through.", "See which settings trade against each other."],
     },
     tr: {
-      intent: "Radar ve koruma ayarlarını değiştir ve etkisini gözlemlemeden önce öngörülen sonucu gör.",
-      gains: ["Her ayarı değiştirdiği şeye bağlamak: tespit menzili, yanlış alarmlar, çözünürlük, onay gecikmesi, burn-through.", "Hangi ayarların birbiriyle ödünleştiğini görmek."],
+      intent: "Radar ve koruma ayarlarını değiştirin; etkisini gözlemlemeden önce öngörülen sonucu görün.",
+      gains: ["Her ayarı neyi değiştirdiğiyle ilişkilendirmek: tespit menzili, yanlış alarmlar, çözünürlük, onay gecikmesi, burn-through.", "Hangi ayarların birbirinin aleyhine çalıştığını görmek."],
     },
   },
 
@@ -88,8 +88,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Recognise an emitter by its frequency behaviour, pulse width and PRI pattern.", "See how a pulse's modulation shows up in its spectrum."],
     },
     tr: {
-      intent: "Bir ED alıcısının ne duyduğuna bak: yayıcı izleri, arkalarındaki tek tek darbeler ve bir darbenin sinyal biçimi.",
-      gains: ["Bir yayıcıyı frekans davranışı, darbe genişliği ve PRI deseninden tanımak.", "Bir darbenin modülasyonunun spektrumda nasıl göründüğünü görmek."],
+      intent: "ED alıcısının ne aldığını inceleyin: yayıcı izleri, bu izleri oluşturan tek tek darbeler ve tek bir darbenin sinyal biçimi.",
+      gains: ["Bir yayıcıyı frekans davranışından, darbe genişliğinden ve PRI deseninden tanımak.", "Darbe modülasyonunun spektrumda nasıl göründüğünü görmek."],
     },
   },
 
@@ -99,8 +99,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["See how target size (RCS) and emitter parameters shape what sensors produce.", "Understand why an emitter missing from the library can only be 'unknown'."],
     },
     tr: {
-      intent: "Senaryoların kurulduğu sentetik hedef ve yayıcı türleri; ED tanımlama kütüphanesi dahil.",
-      gains: ["Hedef büyüklüğünün (RKA) ve yayıcı parametrelerinin algılayıcı çıktısını nasıl biçimlendirdiğini görmek.", "Kütüphanede olmayan bir yayıcının neden yalnızca 'bilinmiyor' olabileceğini anlamak."],
+      intent: "Senaryoların yapı taşı olan sentetik hedef ve yayıcı türleri; ED tanımlama kütüphanesi de burada.",
+      gains: ["Hedef büyüklüğünün (radar kesit alanı, RKA) ve yayıcı parametrelerinin algılayıcı çıktısını nasıl şekillendirdiğini görmek.", "Kütüphanede bulunmayan bir yayıcının neden yalnızca 'bilinmiyor' olarak tanımlanabileceğini anlamak."],
     },
   },
 
@@ -110,8 +110,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Filter and correlate events the way you would query production logs.", "Export a sanitized event set to share or attach to a bug report."],
     },
     tr: {
-      intent: "Açık referanslar ve korelasyon kimlikleri taşıyan yapılandırılmış olaylarla neyin neden olduğunu izle.",
-      gains: ["Olayları üretim günlüklerini sorgular gibi filtrelemek ve ilişkilendirmek.", "Paylaşmak ya da hata raporuna eklemek için arındırılmış olay kümesi dışa aktarmak."],
+      intent: "Neyin neden olduğunu, açık referanslar ve korelasyon kimlikleri taşıyan yapılandırılmış olaylar üzerinden izleyin.",
+      gains: ["Olayları, üretim ortamının günlüklerini sorgular gibi filtrelemek ve ilişkilendirmek.", "Paylaşmak ya da hata kaydına eklemek için arındırılmış bir olay kümesini dışa aktarmak."],
     },
   },
   "/analyze/debrief": {
@@ -120,8 +120,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Judge tracker quality with numbers rather than impressions.", "Jump from any metric or timeline entry to the moment it happened."],
     },
     tr: {
-      intent: "Bir koşunun ölçülen sonuçları, senaryonun beklenen sonuçlarıyla karşılaştırmalı; her metriğin formülü görünür.",
-      gains: ["İz takipçisi kalitesini izlenimle değil sayılarla değerlendirmek.", "Herhangi bir metrikten ya da zaman çizelgesi kaydından ilgili ana atlamak."],
+      intent: "Koşumun ölçülen sonuçları, senaryonun beklenen sonuçlarıyla yan yana; her metriğin formülü de gösterilir.",
+      gains: ["İz takipçisinin kalitesini izlenimle değil, sayılarla değerlendirmek.", "Herhangi bir metrikten ya da zaman çizelgesi girdisinden ilgili ana atlamak."],
     },
   },
   "/develop/pipeline": {
@@ -130,8 +130,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Know which stage produces each kind of data, and what it takes as input.", "Locate at which stage an effect (clutter, jamming, a fault) enters the picture."],
     },
     tr: {
-      intent: "İşleme zinciri bir aşamalar dizisi olarak: yankılardan ve darbelerden izlere, yayıcı kimliklerine ve olaylara.",
-      gains: ["Her veri türünü hangi aşamanın ürettiğini ve girdi olarak neyi aldığını bilmek.", "Bir etkinin (kargaşa, karıştırma, bir hata) tabloya hangi aşamada girdiğini bulmak."],
+      intent: "İşleme zincirinin aşama aşama görünümü: yankılardan ve darbelerden izlere, yayıcı kimliklerine ve olaylara.",
+      gains: ["Her veri türünü hangi aşamanın ürettiğini ve o aşamanın girdi olarak ne aldığını bilmek.", "Bir etkinin (kargaşa, karıştırma, hata) resme hangi aşamada girdiğini bulmak."],
     },
   },
 
@@ -141,8 +141,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["See one object as a detection, a track and an event, side by side.", "Tell which fields are measurements, which are estimates and which are training-only truth."],
     },
     tr: {
-      intent: "Her görünümün arkasındaki ham kayıtlara, zincirin her aşamasının ürettiği haliyle bak.",
-      gains: ["Bir nesneyi yan yana tespit, iz ve olay olarak görmek.", "Hangi alanların ölçüm, hangilerinin kestirim, hangilerinin yalnızca eğitim amaçlı gerçek olduğunu ayırmak."],
+      intent: "Her görünümün arkasındaki ham kayıtları, zincirin her aşamasının ürettiği haliyle inceleyin.",
+      gains: ["Aynı nesneyi tespit, iz ve olay olarak yan yana görmek.", "Hangi alanların ölçüm, hangilerinin kestirim, hangilerinin yalnızca eğitimde bulunan gerçek durum bilgisi olduğunu ayırt etmek."],
     },
   },
 
@@ -152,8 +152,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Check a hunch with numbers, for example how many detections came from clutter.", "Export data to look at it in your own tools."],
     },
     tr: {
-      intent: "Veriyle ilgili kendi sorularını yanıtlamak için oturumun tespitlerini, izlerini, olaylarını ve darbelerini filtrele ve karşılaştır.",
-      gains: ["Bir sezgiyi sayılarla denetlemek; örneğin kaç tespitin kargaşadan geldiğini.", "Veriyi kendi araçlarında incelemek için dışa aktarmak."],
+      intent: "Veriyle ilgili kendi sorularınızı yanıtlamak için oturumun tespitlerini, izlerini, olaylarını ve darbelerini filtreleyin ve karşılaştırın.",
+      gains: ["Bir sezgiyi sayılarla sınamak; örneğin kaç tespitin kargaşadan geldiğine bakmak.", "Veriyi kendi araçlarınızda incelemek için dışa aktarmak."],
     },
   },
 
@@ -163,8 +163,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Read radar and ES records correctly, unit by unit.", "Know which values a real system would have and which only the simulator knows."],
     },
     tr: {
-      intent: "Her kaydın her alanının ne anlama geldiği, hangi birimde olduğu ve bir ölçüm mü, kestirim mi, yoksa yalnızca eğitim amaçlı gerçek mi olduğu.",
-      gains: ["Radar ve ED kayıtlarını birim birim doğru okumak.", "Gerçek bir sistemde hangi değerlerin bulunacağını, hangilerini yalnızca simülatörün bildiğini bilmek."],
+      intent: "Her kayıttaki her alanın anlamı, birimi ve ölçüm mü, kestirim mi, yoksa yalnızca eğitimde bulunan gerçek durum bilgisi mi olduğu.",
+      gains: ["Radar ve ED kayıtlarını birimleriyle birlikte doğru okumak.", "Gerçek bir sistemde hangi değerlerin bulunacağını, hangilerini yalnızca simülatörün bildiğini ayırt etmek."],
     },
   },
 
@@ -174,8 +174,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["See which concepts you have practised and which remain.", "Compare runs of the same scenario over time."],
     },
     tr: {
-      intent: "Tamamladığın görevler ve senaryo sonuçların; yerel olarak bu tarayıcıda saklanır.",
-      gains: ["Hangi kavramları çalıştığını ve hangilerinin kaldığını görmek.", "Aynı senaryonun koşularını zaman içinde karşılaştırmak."],
+      intent: "Tamamladığınız görevler ve senaryo sonuçlarınız; yalnızca bu tarayıcıda, yerel olarak saklanır.",
+      gains: ["Hangi kavramları çalıştığınızı, hangilerinin kaldığını görmek.", "Aynı senaryonun koşularını zaman içinde karşılaştırmak."],
     },
   },
   "/personal/sessions": {
@@ -185,7 +185,7 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
     },
     tr: {
       intent: "Yeniden açılabilen, doğrulanabilen ve yeniden üretilebilir kanıt olarak paylaşılabilen kayıtlı oturumlar.",
-      gains: ["Bir incelemeye tam bıraktığın yerden dönmek.", "Özet denetimiyle bir sonucun yeniden üretilebilir olduğunu kanıtlamak."],
+      gains: ["Bir incelemeye tam bıraktığınız yerden dönmek.", "Özet değeri (digest) denetimiyle bir sonucun yeniden üretilebilir olduğunu kanıtlamak."],
     },
   },
   "/personal/settings": {
@@ -194,8 +194,8 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Work in the language and units you are most comfortable with.", "Reduce motion or hints when you no longer need them."],
     },
     tr: {
-      intent: "Dil, görüntü birimleri, hareket ve ipucu tercihleri. Saklanan veri her zaman standart birimlerdedir.",
-      gains: ["En rahat ettiğin dil ve birimlerle çalışmak.", "Gerek kalmadığında hareketi ya da ipuçlarını azaltmak."],
+      intent: "Dil, görüntüleme birimleri, hareket ve ipucu tercihleri. Saklanan veriler her zaman standart birimlerdedir.",
+      gains: ["En rahat ettiğiniz dil ve birimlerle çalışmak.", "Artık ihtiyaç duymadığınızda hareketi ya da ipuçlarını azaltmak."],
     },
   },
 };

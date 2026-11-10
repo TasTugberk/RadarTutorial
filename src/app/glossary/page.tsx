@@ -23,15 +23,15 @@ const M = messages({
   },
   tr: {
     title: "Sözlük",
-    description: "Her terim önce fikri sade bir dille, ardından uygulamadaki anlamını verir. Formüller isteğe bağlı ayrıntıdır. Hedef, tespit ve iz farklı şeylerdir ve asla birbirinin yerine kullanılmaz.",
+    description: "Her madde önce kavramı sade bir dille anlatır, ardından pratikteki karşılığını verir. Formüller isteğe bağlı ayrıntıdır. Hedef, tespit ve iz ayrı kavramlardır; hiçbir yerde birbirinin yerine kullanılmaz.",
     search: "Sözlükte ara",
     placeholder: "Terim ara",
     why: "Neden önemli",
     formula: "Formül",
-    related: "İlgili:",
+    related: "İlgili terimler:",
     read: "Okundu",
     markRead: "Okundu olarak işaretle",
-    none: "Eşleşen terim yok.",
+    none: "Eşleşen terim bulunamadı.",
   },
 });
 

@@ -300,7 +300,7 @@ export const PARAM_DEFS: ParamDef[] = [
     min: 0,
     max: 0.2,
     step: 0.005,
-    description: "Simple two-way propagation loss proportional to range.",
+    description: "One-way loss per kilometre, applied over the two-way path; grows with range.",
     effect: "Reduces SNR of distant targets more than near ones.",
   },
   {

@@ -18,13 +18,13 @@ const M = messages({
     none: "No questions for this scenario.",
   },
   tr: {
-    title: "Anladığını sına",
-    intro: "Bu senaryonun arkasındaki fikirlerle ilgili kısa sorular. Doğru yanıtlar ilerlemene sayılır; yanlışları yeniden deneyebilirsin.",
-    check: "Yanıtı denetle",
+    title: "Bilgi kontrolü",
+    intro: "Bu senaryonun dayandığı kavramlar üzerine kısa sorular. Doğru yanıtlar ilerlemenize eklenir; yanlış yanıtladığınız soruları yeniden deneyebilirsiniz.",
+    check: "Yanıtı kontrol et",
     retry: "Yeniden dene",
     correct: "Doğru.",
-    wrong: "Tam değil.",
-    answered: (n: number, total: number) => `${total} sorudan ${n} tanesi doğru yanıtlandı`,
+    wrong: "Doğru değil.",
+    answered: (n: number, total: number) => `Doğru yanıt: ${n}/${total}`,
     none: "Bu senaryo için soru yok.",
   },
 });

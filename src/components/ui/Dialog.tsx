@@ -6,7 +6,7 @@ import { Button, IconButton } from "./primitives";
 
 const M = messages({
   en: { close: "Close dialog", cancel: "Cancel", confirm: "Confirm" },
-  tr: { close: "İletişim kutusunu kapat", cancel: "Vazgeç", confirm: "Onayla" },
+  tr: { close: "Pencereyi kapat", cancel: "Vazgeç", confirm: "Onayla" },
 });
 
 export function Dialog({ open, onClose, title, children, footer, width = 460 }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; width?: number }) {

@@ -20,74 +20,75 @@ function trMessage(e: SimEvent, scenario?: Scenario): string {
   const timelineNote = (id: unknown) => scn?.timeline.find((t) => t.id === id)?.note;
   switch (e.type) {
     case "SCENARIO_STARTED":
-      return `Senaryo ${p.scenarioId} ${p.seed} tohumuyla başladı.`;
+      return `${p.scenarioId}${scn ? ` (${scn.name})` : ""} senaryosu ${p.seed} tohumuyla başlatıldı.`;
     case "SCENARIO_COMPLETED":
-      return `Senaryo yapılandırılmış süresine ulaştı: ${p.detections} tespit, ${p.tracksCreated} iz, ${p.pdwRecords} PDW kaydı.`;
+      return `Senaryo tanımlı süresinin sonuna geldi. Toplam ${p.detections} tespit, ${p.tracksCreated} iz ve ${p.pdwRecords} PDW kaydı üretildi.`;
     case "SCENARIO_NOTE":
-      if (e.origin === "operator") return "Operatör enjekte edilen hataları ve gizli olayları açığa çıkardı.";
+      if (e.origin === "operator") return "Operatör, enjekte edilen hataları ve gizli olayları görünür hâle getirdi.";
       return timelineNote(p.timelineEntryId) ?? e.message;
     case "CLUTTER_PATCH_CHANGED":
-      return timelineNote(p.timelineEntryId) ?? `Kargaşa bölgesi ${p.patchId} ${p.active ? "etkinleşti" : "devre dışı kaldı"}.`;
+      return timelineNote(p.timelineEntryId) ?? `${p.patchId} kargaşa bölgesi ${p.active ? "etkinleşti" : "devreden çıktı"}.`;
     case "TARGET_ENTERED":
-      return `${list(e.refs.targetIds)} senaryoya girdi (gerçek).`;
+      return `${list(e.refs.targetIds)} senaryoya girdi (gerçek durum).`;
     case "TARGET_EXITED":
-      return `${list(e.refs.targetIds)} senaryodan çıktı (gerçek).`;
+      return `${list(e.refs.targetIds)} senaryodan çıktı (gerçek durum).`;
     case "TRACK_INITIATED":
-      return `${trk}, ilişkilendirilmemiş ${det} tespitinden geçici iz olarak başlatıldı.`;
+      return `İlişkilendirilmemiş ${det} tespitinden ${trk} geçici izi başlatıldı.`;
     case "TRACK_CONFIRMED":
-      return `${trk}, ${(p.window as unknown[] | undefined)?.length ?? "?"} fırsatta ${p.hits} isabetle onaylandı (N'de M kuralı).`;
+      return `${trk} onaylandı: ${(p.window as unknown[] | undefined)?.length ?? "?"} taramada ${p.hits} isabet (N taramada M kuralı).`;
     case "TRACK_COASTING":
-      return `${trk} beklenen bir güncellemeyi kaçırdı ve kestirilen konumuyla kör takipte.`;
+      return `${trk} beklenen güncellemeyi alamadı; kestirilen konumuyla kör takipte.`;
     case "TRACK_RECOVERED":
-      return `${trk}, kaçırılan güncellemelerden sonra ${det} ile yeniden ilişkilendirildi.`;
+      return `${trk}, kaçırılan güncellemelerin ardından ${det} tespitiyle yeniden ilişkilendirildi.`;
     case "TRACK_LOST":
-      return `${trk}, art arda ${p.consecutiveMisses} güncelleme kaçırıldıktan sonra kayboldu.`;
+      return `${trk} art arda ${p.consecutiveMisses} güncelleme kaçırınca kayıp durumuna düştü.`;
     case "TRACK_DROPPED":
-      return `${trk} düşürüldü: ${p.hits} isabet, onay için gereken sayıya artık ulaşamaz.`;
+      return `${trk} düşürüldü: ${p.hits} isabetle, onay için gereken isabet sayısına pencere içinde artık ulaşamaz.`;
     case "ASSOCIATION_AMBIGUITY":
-      return `${det} tespiti ${(e.refs.trackIds ?? []).join(" ve ")} izlerinin kapıları içinde; en yakın komşu ataması karar veriyor.`;
+      return `${det} tespiti birden fazla ilişkilendirme kapısına düşüyor (${(e.refs.trackIds ?? []).join(" ve ")}); hangi ize atanacağına en yakın komşu kuralı karar veriyor.`;
     case "UNRESOLVED_TARGETS":
-      return `${list(e.refs.targetIds)} hedefleri tek bir çözünürlük hücresi (${Math.round(Number(p.rangeResolutionM))} m) içinde ve tek bir birleşik tespit üretti.`;
+      return `${list(e.refs.targetIds)} hedefleri tek bir çözünürlük hücresine düştü (menzil çözünürlüğü ${Math.round(Number(p.rangeResolutionM))} m); ortaya tek bir birleşik tespit çıktı.`;
     case "RANGE_FOLDED":
-      return `${list(e.refs.targetIds)} yankısı ${km(p.trueRangeM)} km'de; belirsizliksiz menzil ${km(p.unambiguousRangeM)} km'yi aşıyor ve ${km(p.apparentRangeM)} km'de görünüyor.`;
+      return `${list(e.refs.targetIds)} yankısı gerçekte ${km(p.trueRangeM)} km'de. Belirsizliksiz menzil ${km(p.unambiguousRangeM)} km olduğundan yankı ${km(p.apparentRangeM)} km'de görünüyor.`;
     case "DETECTION_CAP_REACHED":
-      return "Bu adımda tespit çıktısı sınırlandı; bazı yanlış tespitler atıldı.";
-    case "PARAMETER_CHANGED":
-      return p.source === "operator"
-        ? `Operatör ${p.path} parametresini ${String(p.oldValue)} değerinden ${String(p.newValue)} değerine değiştirdi.`
-        : `Senaryo zaman çizelgesi ${p.path} parametresini ${String(p.oldValue)} → ${String(p.newValue)} olarak ayarladı.`;
+      return `Bu adımda tespit çıktısı sınırlandı (adım başına en fazla ${p.maxPerTick}, kargaşa bölgesi başına en fazla ${p.maxClutterPerPatchTick}); bazı yanlış tespitler atıldı.`;
+    case "PARAMETER_CHANGED": {
+      if (p.source === "operator") return `Operatör ${p.path} parametresini değiştirdi: ${String(p.oldValue)} → ${String(p.newValue)}.`;
+      const note = timelineNote(p.timelineEntryId);
+      return `Senaryo zaman çizelgesi ${p.path} parametresini değiştirdi: ${String(p.oldValue)} → ${String(p.newValue)}.${note ? ` ${note}` : ""}`;
+    }
     case "FAULT_ACTIVE": {
       const desc = scn?.faults.find((f) => f.id === p.id)?.description ?? String(p.description ?? "");
-      return `Enjekte edilen hata ${p.id} (${p.kind}) etkinleşti: ${desc}`;
+      return `Enjekte edilen ${p.id} hatası (${p.kind}) etkinleşti: ${desc}`;
     }
     case "SESSION_PAUSED":
-      return `Operatör T+${n1(e.t)} s anında duraklattı.`;
+      return `Operatör oynatmayı T+${n1(e.t)} s anında duraklattı.`;
     case "SESSION_RESUMED":
-      return `Operatör oynatmayı ${p.speed}× hızında sürdürdü.`;
+      return `Operatör oynatmayı ${p.speed}× hızla sürdürdü.`;
     case "OBJECTIVE_COMPLETED": {
-      const text = scn?.objectives.find((o) => o.id === p.objectiveId)?.text ?? "Senaryoyu sonuna kadar çalıştır.";
+      const text = scn?.objectives.find((o) => o.id === p.objectiveId)?.text ?? "Senaryoyu sonuna kadar çalıştırın.";
       return `Görev tamamlandı: ${text}`;
     }
     case "ANOMALY_FLAGGED":
-      return `Operatör şüpheli bir anomali işaretledi${p.objectId ? ` (${p.objectId})` : ""}, T+${n1(e.t)} s: ${p.note || "(not yok)"}`;
+      return `Operatör T+${n1(e.t)} s anında${p.objectId ? ` ${p.objectId} için` : ""} şüpheli anomali işaretledi: ${p.note || "(not yok)"}`;
     case "JAMMING_STARTED":
-      return `${jam}, ${list(e.refs.targetIds)} üzerinde gürültü karıştırmasına başladı (gerçek).`;
+      return `${list(e.refs.targetIds)} platformundaki ${jam} gürültü karıştırmasına başladı (gerçek durum).`;
     case "JAMMING_STOPPED":
-      return `${jam} karıştırmayı durdurdu (gerçek).`;
+      return `${jam} karıştırmayı durdurdu (gerçek durum).`;
     case "JAM_STROBE":
-      return `${n1(p.bearingDeg)}° kerterizinde gürültü karıştırma strobu (ana hüzmede J/N ${n1(p.jnrDb)} dB). Radar karıştırıcının kerterizini ölçer, menzilini ölçemez.`;
+      return `${n1(p.bearingDeg)}° kerterizinde gürültü karıştırma strobu (ana hüzmede J/N ${n1(p.jnrDb)} dB). Radar karıştırıcının yalnızca kerterizini ölçer, menzilini ölçemez.`;
     case "BURN_THROUGH":
-      return `${list(e.refs.targetIds)} yankısı ${km(p.rangeM)} km'de, ${jam} karıştırmasına rağmen tespit edildi (burn-through).`;
+      return `${jam} karıştırmasına rağmen ${list(e.refs.targetIds)} yankısı ${km(p.rangeM)} km'de tespit edildi (burn-through).`;
     case "EMITTER_DETECTED":
-      return `${emt}, ${p.pulses} darbeden oluşturuldu: AOA ${n1(p.aoaDeg)}°, PW ${Number(p.pwUs).toFixed(2)} µs.`;
+      return `${emt} yayıcı izi ${p.pulses} darbeden oluşturuldu: AOA ${n1(p.aoaDeg)}°, PW ${Number(p.pwUs).toFixed(2)} µs.`;
     case "EMITTER_IDENTIFIED":
-      return `${emt}, ${p.identity} olarak tanımlandı (puan ${Number(p.score).toFixed(2)})${p.previous ? `; önceki sonuç: ${p.previous === "unknown" ? "bilinmiyor" : p.previous}` : ""}.`;
+      return `${emt} tanımlandı: ${p.identity} (puan ${Number(p.score).toFixed(2)})${p.previous ? `; önceki sonuç: ${p.previous === "unknown" ? "bilinmiyor" : p.previous}` : ""}.`;
     case "EMITTER_UNKNOWN": {
       const best = (p.bestCandidate as { score?: number } | null)?.score ?? 0;
-      return `${emt} hiçbir ED kütüphane kaydıyla yeterince eşleşmiyor (en iyi puan ${best.toFixed(2)}); bilinmiyor olarak raporlandı.`;
+      return `${emt}, ED kütüphanesindeki hiçbir kayıtla yeterince eşleşmiyor (en iyi puan ${best.toFixed(2)}); bilinmeyen yayıcı olarak raporlandı.`;
     }
     case "EMITTER_LOST":
-      return `${emt} kayboldu: uzun süre darbe alınmadı.`;
+      return `${emt} yayıcı izi kayboldu: uzun süredir darbe alınmıyor.`;
     default:
       return e.message;
   }

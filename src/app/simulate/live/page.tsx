@@ -30,11 +30,11 @@ const M = messages({
     title: (name: string) => `Canlı Radar: ${name}`,
     scope: "Radar ekranı",
     rail: "Görevler ve denetçi",
-    resizeRail: "Görevler ve denetçi panelini yeniden boyutlandır",
+    resizeRail: "Görev ve denetçi panelinin boyutunu değiştir",
     inspector: "Denetçi",
     inspectorScroll: "Denetçi ayrıntıları",
-    resizeDock: "Alt paneli yeniden boyutlandır",
-    dock: "Alt panel: brifing, anlama soruları ve oturum verisi",
+    resizeDock: "Alt panelin boyutunu değiştir",
+    dock: "Alt panel: brifing, bilgi kontrolü ve oturum verisi",
   },
 });
 

@@ -136,8 +136,8 @@ export const BUILTIN_SCENARIOS: Scenario[] = [
     availableControls: COMMON_CONTROLS,
     config: cloneConfig(DEFAULT_CONFIG),
     targets: [
-      { id: "TGT-01", label: "Crossing north-east", profileId: "TP-FW-A", startS: 0, endS: null, speedMps: 190, waypoints: throughPoint(crossPoint, 75, 190, 75, 150), rcsScale: 1 },
-      { id: "TGT-02", label: "Crossing south-east", profileId: "TP-FW-B", startS: 0, endS: null, speedMps: 190, waypoints: throughPoint(P(28.4, 90), 105, 190, 75, 150), rcsScale: 1 },
+      { id: "TGT-01", label: "Crossing, heading north-east", profileId: "TP-FW-A", startS: 0, endS: null, speedMps: 190, waypoints: throughPoint(crossPoint, 75, 190, 75, 150), rcsScale: 1 },
+      { id: "TGT-02", label: "Crossing, heading south-east", profileId: "TP-FW-B", startS: 0, endS: null, speedMps: 190, waypoints: throughPoint(P(28.4, 90), 105, 190, 75, 150), rcsScale: 1 },
     ],
     clutterPatches: [],
     masks: [],
@@ -229,7 +229,7 @@ export const BUILTIN_SCENARIOS: Scenario[] = [
     name: "Debug a Broken Session",
     purpose: "Identify an injected, documented simulation inconsistency using events, tracks and truth.",
     briefing:
-      "This session contains one injected fault of a documented kind. A measurement-calibration error starts at an undisclosed time and affects detections in part of the coverage. Supported fault kinds: bearing-bias and range-offset (see API & Schema Reference → Faults). Find the time at which the behaviour becomes inconsistent and the objects it affects. Then flag it with 'Flag anomaly' in the inspector. The fault is revealed in the debrief.",
+      "This session contains one injected fault of a documented kind. A measurement-calibration error starts at an undisclosed time and affects detections in part of the coverage. Supported fault kinds: bearing-bias and range-offset (see API & Schema Reference → Fault kinds). Find the time at which the behaviour becomes inconsistent and the objects it affects. Then flag it with 'Flag anomaly' in the inspector. The fault is revealed in the debrief.",
     difficulty: "advanced",
     durationS: 180,
     seed: 6606,

@@ -14,7 +14,7 @@ import { TopBar } from "./TopBar";
 
 const M = messages({
   en: { loading: "Loading workstation…", skip: "Skip to content" },
-  tr: { loading: "Çalışma istasyonu yükleniyor…", skip: "İçeriğe atla" },
+  tr: { loading: "İş istasyonu yükleniyor…", skip: "İçeriğe geç" },
 });
 
 function useGlobalShortcuts() {

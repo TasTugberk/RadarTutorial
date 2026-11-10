@@ -7,7 +7,7 @@ import { useUi } from "@/store/ui";
 
 const M = messages({
   en: { why: "Why this page", gain: "What you gain", scenarioGain: "What you gain", relevance: "In real systems", show: "Show", hide: "Hide" },
-  tr: { why: "Bu sayfa neden var", gain: "Kazanımların", scenarioGain: "Kazanımların", relevance: "Gerçek sistemlerde", show: "Göster", hide: "Gizle" },
+  tr: { why: "Bu sayfanın amacı", gain: "Kazanımlarınız", scenarioGain: "Kazanımlarınız", relevance: "Gerçek sistemlerde", show: "Göster", hide: "Gizle" },
 });
 
 /** Collapsible "why this page / what you gain" strip, keyed by route. */

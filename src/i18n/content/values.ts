@@ -20,7 +20,7 @@ const TR = {
   category: {
     session: "oturum",
     scenario: "senaryo",
-    truth: "gerçek",
+    truth: "gerçek durum",
     detection: "tespit",
     tracker: "iz takipçisi",
     config: "yapılandırma",

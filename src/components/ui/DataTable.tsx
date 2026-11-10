@@ -11,7 +11,7 @@ const M = messages({
   },
   tr: {
     noRows: "Satır yok.",
-    truncated: (shown: number, total: number) => `${total} satırın ${shown} tanesi gösteriliyor. Filtreyi daralt ya da tüm küme için Veri Gezgini'ni kullan.`,
+    truncated: (shown: number, total: number) => `Gösterilen satır: ${shown} / ${total}. Filtreyi daraltın ya da tüm veri için Veri Gezgini'ni kullanın.`,
   },
 });
 

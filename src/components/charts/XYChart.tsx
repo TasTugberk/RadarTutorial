@@ -13,12 +13,12 @@ const M = messages({
     aria: (title: string, y: string, x: string) => `${title}: ${y} versus ${x}`,
   },
   tr: {
-    empty: "Geçerli seçim için veri yok.",
-    unavailable: "Grafik kullanılamıyor",
+    empty: "Mevcut seçimde veri yok.",
+    unavailable: "Grafik gösterilemiyor",
     computing: "Hesaplanıyor…",
     noData: "Veri yok",
     clearSelection: "Seçimi temizle",
-    aria: (title: string, y: string, x: string) => `${title}: ${x} karşısında ${y}`,
+    aria: (title: string, y: string, x: string) => `${title}: ${y}–${x} grafiği`,
   },
 });
 

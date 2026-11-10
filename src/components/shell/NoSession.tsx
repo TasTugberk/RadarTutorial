@@ -20,9 +20,9 @@ const M = messages({
   },
   tr: {
     title: "Etkin simülasyon oturumu yok",
-    body: (what: string) => `${what[0].toLocaleUpperCase("tr") + what.slice(1)} için oturum verisi gerekiyor. Son oturumuna devam et ya da bir senaryo başlat.`,
-    thisView: "bu görünüm",
-    resume: (name: string, t: string) => `${name} oturumuna devam et (${t})`,
+    body: (what: string) => `${what[0].toLocaleUpperCase("tr") + what.slice(1)} için oturum verisi gerekir. Son oturumunuza devam edin ya da bir senaryo başlatın.`,
+    thisView: "bu sayfa",
+    resume: (name: string, t: string) => `Devam et: ${name} (${t})`,
     start: "“İlk Tespit” senaryosunu başlat",
     library: "Senaryo Kütüphanesi",
   },

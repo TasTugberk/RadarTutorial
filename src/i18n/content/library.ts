@@ -14,52 +14,52 @@ export interface ProfileText {
 export const PROFILES_TR: Record<string, ProfileText> = {
   "TP-FW-A": {
     name: "Sentetik sabit kanat A",
-    description: "Orta büyüklükte, orta düzey radar kesit alanına ve sabit seyir hızına sahip sabit kanatlı uçak profili.",
+    description: "Orta büyüklükte sabit kanatlı uçak profili. Radar kesit alanı orta düzeyde, seyir hızı sabittir.",
   },
   "TP-FW-B": {
     name: "Sentetik sabit kanat B (yayıcılı)",
-    description: "Sentetik EM-A yayıcısını taşıyan sabit kanat profili; PDW tarzı kayıtları göstermek için kullanılır.",
+    description: "Sentetik EM-A yayıcısını taşıyan sabit kanat profili. PDW benzeri kayıtların gösteriminde kullanılır.",
   },
   "TP-RW-A": {
     name: "Sentetik döner kanat A",
-    description: "Yavaş, alçak irtifada uçan, küçük-orta kesit alanlı döner kanat profili.",
+    description: "Alçak irtifada yavaş uçan döner kanat profili. Kesit alanı küçük ile orta arasındadır.",
   },
   "TP-UAV-A": {
     name: "Sentetik küçük İHA A",
-    description: "Küçük, yavaş ve düşük kesit alanlı profil. Uzak menzilde tespit kaçırmaya yatkındır.",
+    description: "Küçük, yavaş ve kesit alanı düşük profil. Uzak menzilde tespit kaçırmaları sık görülür.",
   },
   "TP-SV-A": {
     name: "Sentetik su üstü gemisi A (yayıcılı)",
-    description: "Sentetik EM-C yayıcısını taşıyan büyük ve yavaş su üstü profili.",
+    description: "Sentetik EM-C yayıcısını taşıyan, büyük ve yavaş su üstü profili.",
   },
   "TP-FW-C": {
     name: "Sentetik sabit kanat C (çevik yayıcılı)",
-    description: "Frekans atlamalı ve LFM darbeler kullanan sentetik EM-B yayıcısını taşıyan sabit kanat profili.",
+    description: "Sentetik EM-B yayıcısını taşıyan sabit kanat profili. EM-B frekans atlamalı çalışır ve LFM darbe kullanır.",
   },
   "TP-FW-D": {
     name: "Sentetik sabit kanat D (kataloglanmamış yayıcılı)",
-    description: "ED tanımlama kütüphanesinde bilerek yer almayan sentetik EM-D yayıcısını taşıyan sabit kanat profili.",
+    description: "Sentetik EM-D yayıcısını taşıyan sabit kanat profili. EM-D, ED tanımlama kütüphanesine bilerek konmamıştır.",
   },
   "TP-FW-E": {
-    name: "Sentetik sabit kanat E (taarruz, öz koruma karıştırıcısı)",
-    description: "Elektronik taarruz senaryolarında karıştırma platformu olarak kullanılan sabit kanat profili. Karıştırıcıyı senaryo tanımlar.",
+    name: "Sentetik sabit kanat E (taarruz, öz koruma karıştırıcılı)",
+    description: "Elektronik taarruz senaryolarında karıştırma platformu olarak kullanılan sabit kanat profili. Karıştırıcının özelliklerini senaryo belirler.",
   },
   "EM-A": {
     name: "Sentetik yayıcı A — sabit RF, modülasyonsuz",
-    description: "Basit darbeli yayıcı: sabit RF ve PRI, kısa modülasyonsuz darbeler, dairesel tarama.",
+    description: "Basit darbeli yayıcı: RF ve PRI sabit, darbeler kısa ve modülasyonsuz, tarama dairesel.",
   },
   "EM-B": {
     name: "Sentetik yayıcı B — çevik RF, LFM",
-    description: "Beş kanal üzerinde darbeden darbeye RF atlama, kademeli PRI, doğrusal FM cıvıltılı darbeler.",
+    description: "RF beş kanal arasında darbeden darbeye atlar. PRI kademelidir, darbeler doğrusal frekans modülasyonludur (LFM).",
   },
   "EM-C": {
     name: "Sentetik yayıcı C — faz kodlu",
-    description: "Sabit RF, titreşimli PRI ve Barker-13 faz kodlu darbeler, yavaş dairesel tarama.",
+    description: "RF sabit, PRI titreşimli; darbeler Barker-13 ile faz kodludur. Tarama yavaş ve daireseldir.",
   },
   "EM-D": {
     name: "Sentetik yayıcı D — ED kütüphanesinde yok",
     description:
-      "EM-A'ya yakın sabit RF, ancak daha uzun darbeler ve farklı bir PRI. ED tanımlama kütüphanesinin dışında bırakılmıştır; bu yüzden ED onu ölçebilir ama tanımlayamaz.",
+      "RF'si sabit ve EM-A'nınkine yakındır, ancak darbeleri daha uzun, PRI'ı farklıdır. ED tanımlama kütüphanesine alınmamıştır; ED bu yayıcıyı ölçebilir ama tanımlayamaz.",
   },
 };
 

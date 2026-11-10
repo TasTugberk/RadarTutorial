@@ -19,9 +19,9 @@ const M = messages({
   tr: {
     primary: "Ana gezinme",
     training: "Eğitim",
-    expand: "Gezinmeyi genişlet",
-    collapse: "Gezinmeyi daralt",
-    disclaimer: "Sentetik eğitim modeli. Veriler toplanmamış, üretilmiştir; davranış operasyonel değil, açıklayıcıdır.",
+    expand: "Menüyü genişlet",
+    collapse: "Menüyü daralt",
+    disclaimer: "Sentetik eğitim modeli. Veriler ölçülmemiş, üretilmiştir; davranış operasyonel değil, temsilidir.",
   },
 });
 

@@ -18,10 +18,10 @@ const M = messages({
     body: (name: string) => `The current session (${name}) has recorded data and is not complete. It will be autosaved as “last session”. Use Save in the top bar first if you want to keep it in Saved Sessions.`,
   },
   tr: {
-    invalid: (id: string, err: string) => `${id} senaryosunun yapılandırması geçersiz: ${err}`,
-    title: "Mevcut oturum değiştirilsin mi?",
+    invalid: (id: string, err: string) => `Senaryo yapılandırması geçersiz (${id}): ${err}`,
+    title: "Geçerli oturum kapatılıp yeni oturum başlatılsın mı?",
     confirm: "Yeni oturum başlat",
-    body: (name: string) => `Mevcut oturumun (${name}) kayıtlı verisi var ve tamamlanmadı. “Son oturum” olarak otomatik kaydedilecek. Kayıtlı Oturumlar'da saklamak istiyorsan önce üst çubuktaki Kaydet'i kullan.`,
+    body: (name: string) => `Geçerli oturumda (${name}) kaydedilmiş veri var ve oturum henüz tamamlanmadı. Bu oturum “son oturum” olarak otomatik kaydedilecek. Kayıtlı Oturumlar'da saklamak istiyorsanız önce üst çubuktaki Kaydet düğmesini kullanın.`,
   },
 });
 

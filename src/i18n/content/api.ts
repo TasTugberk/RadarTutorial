@@ -14,53 +14,53 @@ interface EndpointDocTr {
   query?: Record<string, string>;
 }
 
-const TICK_TO_READ = "Okunacak adım (≤ uç).";
-const MAX_ITEMS = "En fazla öğe (varsayılan 100, en çok 1000).";
+const TICK_TO_READ = "Okunacak adım (≤ canlı uç).";
+const MAX_ITEMS = "Döndürülecek en fazla öğe (varsayılan 100, üst sınır 1000).";
 
 /** Keyed by `${method} ${path}`. */
 const API_TR: Record<string, EndpointDocTr> = {
-  "GET /session": { summary: "Oturum üst verisi, uç adım, tohum ve geçerli yapılandırma." },
+  "GET /session": { summary: "Oturum bilgileri, canlı uç adımı, tohum ve geçerli yapılandırma." },
   "GET /tracks": {
-    summary: "Bir adımda etkin iz anlık görüntüleri (varsayılan: uç).",
-    query: { atTick: TICK_TO_READ, state: "Duruma göre filtrele." },
+    summary: "Verilen adımda etkin izlerin anlık görüntüleri (varsayılan: canlı uç).",
+    query: { atTick: TICK_TO_READ, state: "İz durumuna göre filtreler." },
   },
   "GET /tracks/{id}": {
-    summary: "Tek bir iz: adımdaki anlık görüntü, geçmiş, durum değişiklikleri ve tespit kimlikleri.",
+    summary: "Tek bir izin verilen adımdaki anlık görüntüsü, geçmişi, durum değişiklikleri ve tespit kimlikleri.",
     query: { atTick: TICK_TO_READ },
   },
   "GET /detections": {
-    summary: "Bir adım aralığındaki tespitler.",
+    summary: "Verilen adım aralığındaki tespitler.",
     query: {
-      fromTick: "Dahil başlangıç (varsayılan 0).",
-      toTick: "Dahil bitiş (varsayılan uç).",
-      trackId: "Yalnızca bu izle ilişkilendirilmiş tespitler.",
+      fromTick: "Başlangıç adımı, aralığa dahil (varsayılan 0).",
+      toTick: "Bitiş adımı, aralığa dahil (varsayılan: canlı uç).",
+      trackId: "Yalnızca bu izle ilişkilendirilen tespitleri döndürür.",
       limit: MAX_ITEMS,
     },
   },
   "GET /events": {
-    summary: "Olaylar (simülasyon + operatör); gizli hata olayları hariç tutulur.",
+    summary: "Simülasyon ve operatör olayları; gizli hata olayları döndürülmez.",
     query: {
-      type: "Türe göre filtrele.",
-      category: "Kategoriye göre filtrele.",
-      objectId: "Bu nesneye referans veren olaylar.",
+      type: "Olay türüne göre filtreler.",
+      category: "Kategoriye göre filtreler.",
+      objectId: "Yalnızca bu nesneye başvuran olayları döndürür.",
       "fromTick / toTick": "Adım aralığı.",
       limit: MAX_ITEMS,
     },
   },
   "GET /records": {
-    summary: "Bir adım aralığındaki PDW tarzı kayıtlar.",
-    query: { "fromTick / toTick / limit": "Aralık ve sınır." },
+    summary: "Verilen adım aralığındaki PDW benzeri kayıtlar.",
+    query: { "fromTick / toTick / limit": "Adım aralığı ve öğe sınırı." },
   },
   "GET /config": {
-    summary: "Bir adımda geçerli olan yapılandırma.",
-    query: { atTick: "Adım (varsayılan uç)." },
+    summary: "Verilen adımda yürürlükte olan yapılandırma.",
+    query: { atTick: "Adım (varsayılan: canlı uç)." },
   },
-  "POST /config/changes": { summary: "Uçta bir operatör parametre değişikliği uygula (PARAMETER_CHANGED kaydeder)." },
+  "POST /config/changes": { summary: "Canlı uçta operatör parametre değişikliği uygular ve PARAMETER_CHANGED olayı kaydeder." },
   "GET /metrics": {
-    summary: "Bir adıma kadar hesaplanan görev değerlendirmesi metrikleri.",
-    query: { uptoTick: "Varsayılan uç." },
+    summary: "Verilen adıma kadarki verilerle hesaplanan görev değerlendirmesi metrikleri.",
+    query: { uptoTick: "Varsayılan: canlı uç." },
   },
-  "POST /validate/{schema}": { summary: "Bir JSON gövdesini bir kayıt şemasına göre doğrula." },
+  "POST /validate/{schema}": { summary: "JSON gövdesini seçilen kayıt şemasına göre doğrular." },
 };
 
 /** API_ENDPOINTS with documentation text in the given locale (same shape and order). */

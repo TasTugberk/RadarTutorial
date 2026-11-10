@@ -25,23 +25,23 @@ const M = messages({
     introObjBefore: "The flag records the current simulation time and object ",
     introObjAfter: " as an operator event (ANOMALY_FLAGGED). In scenarios with an injected fault, the debrief compares your flags with the actual fault.",
     noteLabel: "What looks inconsistent?",
-    notePlaceholder: "e.g. track jumps ~1.3 km in bearing while innovations spike",
+    notePlaceholder: "e.g. track jumps ~1.3 km sideways while innovations spike",
   },
   tr: {
     select: (id: string) => `${id} nesnesini seç`,
     copyJson: "JSON'u kopyala",
     copied: "JSON panoya kopyalandı.",
-    noClipboard: "Bu tarayıcı bağlamında pano kullanılamıyor.",
-    flagTitle: "Geçerli simülasyon zamanında şüpheli bir anomali kaydet",
+    noClipboard: "Pano bu tarayıcı ortamında kullanılamıyor.",
+    flagTitle: "Şüpheli anomaliyi geçerli simülasyon zamanıyla kaydet",
     flagButton: "Anomali işaretle",
-    dialogTitle: "Şüpheli anomaliyi işaretle",
+    dialogTitle: "Şüpheli anomali işaretle",
     cancel: "Vazgeç",
     flag: "İşaretle",
-    introPlain: "İşaret, geçerli simülasyon zamanını bir operatör olayı (ANOMALY_FLAGGED) olarak kaydeder. Enjekte edilmiş hata içeren senaryolarda görev değerlendirmesi işaretlerini gerçek hatayla karşılaştırır.",
-    introObjBefore: "İşaret, geçerli simülasyon zamanını ve ",
-    introObjAfter: " nesnesini bir operatör olayı (ANOMALY_FLAGGED) olarak kaydeder. Enjekte edilmiş hata içeren senaryolarda görev değerlendirmesi işaretlerini gerçek hatayla karşılaştırır.",
+    introPlain: "İşaretlediğinizde geçerli simülasyon zamanı, ANOMALY_FLAGGED türünde bir operatör olayı olarak kaydedilir. Hata enjekte edilen senaryolarda görev değerlendirmesi, işaretlerinizi gerçek hatayla karşılaştırır.",
+    introObjBefore: "İşaretlediğinizde geçerli simülasyon zamanı ve ",
+    introObjAfter: " nesnesi, ANOMALY_FLAGGED türünde bir operatör olayı olarak kaydedilir. Hata enjekte edilen senaryolarda görev değerlendirmesi, işaretlerinizi gerçek hatayla karşılaştırır.",
     noteLabel: "Ne tutarsız görünüyor?",
-    notePlaceholder: "ör. inovasyonlar sıçrarken iz kerterizde ~1.3 km atlıyor",
+    notePlaceholder: "ör. yenilik değerleri sıçrarken iz yana doğru ~1,3 km atlıyor",
   },
 });
 
@@ -73,7 +73,7 @@ export function JsonView({ value, maxHeight = 260 }: { value: unknown; maxHeight
   const text = JSON.stringify(value, null, 2);
   return (
     <div className="relative">
-      <pre className="overflow-auto rounded border border-line bg-bg p-2 font-mono text-2xs leading-4 text-fg/90" style={{ maxHeight }}>
+      <pre tabIndex={0} className="overflow-auto rounded border border-line bg-bg p-2 font-mono text-2xs leading-4 text-fg/90" style={{ maxHeight }}>
         {text}
       </pre>
       <button

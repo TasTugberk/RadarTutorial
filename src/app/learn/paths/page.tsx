@@ -26,11 +26,11 @@ const M = messages({
   tr: {
     title: "Öğrenme Yolları",
     description:
-      "Senaryoları, sayfaları ve sözlük kavramlarını birbirine bağlayan sıralı konular. Bir adım; senaryosunun görevleri ve anlama soruları tamamlandığında, sayfası ziyaret edildiğinde ya da kavramları okundu olarak işaretlendiğinde tamamlanır.",
-    steps: (n: number, total: number) => `${total} adımdan ${n} tanesi`,
+      "Senaryoları, sayfaları ve sözlük kavramlarını birbirine bağlayan sıralı konular. Senaryosunun görevleri ve anlama soruları bitirildiğinde, sayfası ziyaret edildiğinde ya da kavramları okundu olarak işaretlendiğinde adım tamamlanmış sayılır.",
+    steps: (n: number, total: number) => `${n}/${total} adım`,
     complete: "tamamlandı",
     notComplete: "tamamlanmadı",
-    progress: (n: number, total: number) => `Görevler ve sorular: ${total} içinden ${n} tamamlandı`,
+    progress: (n: number, total: number) => `Görevler ve sorular: ${n}/${total} tamamlandı`,
     start: "Başlat",
     open: "Aç",
     read: "Oku",

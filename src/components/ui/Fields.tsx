@@ -14,9 +14,9 @@ const M = messages({
     off: "Off",
   },
   tr: {
-    required: "Zorunlu.",
-    number: "Bir sayı gir.",
-    whole: "Bir tam sayı gir.",
+    required: "Zorunlu alan.",
+    number: "Bir sayı girin.",
+    whole: "Tam sayı girin.",
     min: (v: string) => `En az ${v}.`,
     max: (v: string) => `En çok ${v}.`,
     on: "Açık",

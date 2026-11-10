@@ -11,7 +11,7 @@ const M = messages({
   },
   tr: {
     noData: "Veri yok",
-    aria: (title: string, y: string, x: string, z: string) => `${title}: ${x} karşısında ${y}, renk = güç (${z})`,
+    aria: (title: string, y: string, x: string, z: string) => `${title}: ${y}–${x} grafiği, renk = güç (${z})`,
   },
 });
 

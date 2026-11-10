@@ -45,29 +45,29 @@ const M = messages({
     toDark: "Switch to the dark theme",
   },
   tr: {
-    replayTitle: "Canlı uçtan önceki kayıtlı veri görüntüleniyor",
-    liveTitle: "Simülasyonun canlı ucu görüntüleniyor",
-    sessionTitle: "Oturum kimliği ve tohum (yeniden üretilebilirlik)",
+    replayTitle: "Canlı uçtan önceki kayıtlı veriyi görüntülüyorsunuz",
+    liveTitle: "Simülasyonun canlı ucunu görüntülüyorsunuz",
+    sessionTitle: "Oturum kimliği ve tohum (yeniden üretilebilirlik için)",
     seed: "tohum",
     timeTitle: "Simülasyon zamanı (senaryo başlangıcından itibaren T+) / senaryo süresi",
     noSession: "Etkin oturum yok —",
-    choose: "bir senaryo seç",
+    choose: "senaryo seçin",
     reset: "Senaryoyu sıfırla",
     copy: "Oturum kimliğini ve tohumu kopyala",
     copied: "Oturum kimliği ve tohum kopyalandı.",
-    noClipboard: "Bu tarayıcı bağlamında pano kullanılamıyor.",
+    noClipboard: "Bu tarayıcı ortamında panoya erişilemiyor.",
     save: "Kaydet",
     saveSession: "Oturumu kaydet",
     cancel: "Vazgeç",
-    saveExplain: "Kayıt; senaryo tanımını, tohumu, operatör parametre değişikliklerini, operatör olaylarını ve anomali işaretlerini saklar. Oturum yeniden açıldığında tespitler, izler ve olaylar deterministik olarak yeniden üretilir.",
+    saveExplain: "Kayıtta senaryo tanımı, tohum, operatörün yaptığı parametre değişiklikleri, operatör olayları ve anomali işaretleri saklanır. Oturumu yeniden açtığınızda tespitler, izler ve olaylar deterministik olarak yeniden üretilir.",
     name: "Ad",
-    nameRequired: "Ad zorunludur.",
+    nameRequired: "Ad girmelisiniz.",
     notes: "Notlar",
-    notesPlaceholder: "Neyi araştırıyordun?",
+    notesPlaceholder: "Neyi inceliyordunuz?",
     resetTitle: "Senaryo sıfırlansın mı?",
     resetConfirm: "Sıfırla",
     resetBody: (ticks: number) =>
-      `Bu oturumun üretilmiş tüm verileri (${ticks} adım), seçim ve bu koşudaki görev ilerlemesi silinecek. Senaryo aynı tohumla T+0'dan yeniden başlar. Saklamak istiyorsan önce oturumu kaydet.`,
+      `Bu oturumda üretilen tüm veriler (${ticks} adım), seçim ve bu koşumdaki görev ilerlemesi silinir. Senaryo aynı tohumla T+0'dan yeniden başlar. Oturumu saklamak istiyorsanız önce kaydedin.`,
     language: "Dil",
     toLight: "Açık temaya geç",
     toDark: "Koyu temaya geç",
@@ -76,7 +76,7 @@ const M = messages({
 
 const STATUS = {
   en: { completed: "Completed", running: "Running", paused: "Paused", ready: "Ready", replay: "Replay" },
-  tr: { completed: "Tamamlandı", running: "Çalışıyor", paused: "Duraklatıldı", ready: "Hazır", replay: "Tekrar" },
+  tr: { completed: "Tamamlandı", running: "Çalışıyor", paused: "Duraklatıldı", ready: "Hazır", replay: "Yeniden oynatma" },
 } as const;
 
 function ThemeSwitch() {

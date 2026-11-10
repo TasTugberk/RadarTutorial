@@ -28,11 +28,11 @@ const COLLECTIONS: { id: CollectionId; label: string; description: string }[] = 
 
 const COLLECTIONS_TR: Record<CollectionId, { label: string; description: string }> = {
   detections: { label: "Tespitler", description: "Tespit kayıtları (det-syn/1.0)." },
-  tracks: { label: "İzler (özet)", description: "İz kaydı başına bir satır: yaşam döngüsü özeti." },
-  events: { label: "Olaylar", description: "Simülasyon ve operatör olayları (açığa çıkarılmadıkça gizli olaylar hariç)." },
-  records: { label: "PDW tarzı kayıtlar", description: "Pasif alıcı kayıtları (pdw-syn/1.0)." },
-  paramChanges: { label: "Parametre değişiklikleri", description: "Operatör ve senaryo yapılandırma değişiklikleri." },
-  targets: { label: "Senaryo hedefleri (gerçek)", description: "Senaryodaki hedef tanımları." },
+  tracks: { label: "İzler (özet)", description: "Her iz kaydı için tek satır: iz yaşam döngüsünün özeti." },
+  events: { label: "Olaylar", description: "Simülasyon ve operatör olayları (gizli olaylar, oturum açığa çıkarılmadıkça listelenmez)." },
+  records: { label: "PDW benzeri kayıtlar", description: "Pasif alıcı kayıtları (pdw-syn/1.0)." },
+  paramChanges: { label: "Parametre değişiklikleri", description: "Operatörün ve senaryonun yaptığı yapılandırma değişiklikleri." },
+  targets: { label: "Senaryo hedefleri (gerçek durum)", description: "Senaryoda tanımlı hedefler." },
 };
 
 const M = messages({
@@ -60,23 +60,23 @@ const M = messages({
   tr: {
     title: "Veri Gezgini",
     noSessionWhat: "Veri Gezgini",
-    description: "Etkin oturumun koleksiyonlarını basit yapılandırılmış filtrelerle sorgula. Değerler kanonik iç birimlerdedir (metre, derece, m/s, saniye).",
-    exported: (n: number, coll: string, fmt: string) => `${n} satır (${coll}) ${fmt} olarak dışa aktarıldı.`,
+    description: "Etkin oturumun koleksiyonlarını basit, yapılandırılmış filtrelerle sorgulayın. Değerler iç kanonik birimlerdedir (metre, derece, m/s, saniye).",
+    exported: (n: number, coll: string, fmt: string) => `${coll} koleksiyonundan ${n} satır dışa aktarıldı (${fmt}).`,
     collection: "Koleksiyon",
     field: "Alan",
     operator: "İşleç",
     value: "Değer",
     contains: "içerir",
-    numericRequired: "sayısal değer gerekli",
+    numericRequired: "sayısal değer girin",
     removeCondition: "Koşulu kaldır",
     addCondition: "Koşul ekle",
-    allMatch: "Tüm koşullar sağlanmalı (VE).",
+    allMatch: "Satırın tüm koşulları sağlaması gerekir (VE).",
     rowsOf: (n: number, total: number) => `${n} / ${total} satır`,
     columns: (visible: number, total: number) => `Sütunlar (${visible}/${total} görünür)`,
     tableLabel: (coll: string) => `${coll} koleksiyonu`,
     noRows: "Satır yok",
-    noRowsBody: "Koleksiyon boş ya da koşullara uyan satır yok.",
-    selectNote: "Bilinen bir kimliğe sahip satırı seçmek o nesneyi her yerde seçer (Canlı Radar, denetçiler, Sinyal Analizi).",
+    noRowsBody: "Koleksiyon boş ya da koşullara uyan satır bulunmuyor.",
+    selectNote: "Kimliği tanınan bir satırı seçtiğinizde o nesne her yerde seçilir (Canlı Radar, denetçiler, Sinyal Analizi).",
   },
 });
 
