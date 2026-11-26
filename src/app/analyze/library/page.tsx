@@ -169,7 +169,7 @@ const M = messages({
     range: "Menzil",
     meanSnr: "Ortalama SNR",
     pdPerLook: "Bakış başına Pd",
-    emitterExamples: "Örnek PDW benzeri kayıtlar (profilden gürültü eklenmeden hesaplanmıştır: alıcı 25 km uzakta, ana hüzme bakış ekseninden 0–3° sapmayla tarıyor)",
+    emitterExamples: "Örnek DTK kayıtları (profilden gürültü eklenmeden hesaplanmıştır: alıcı 25 km uzakta, ana hüzme bakış ekseninden 0–3° sapmayla tarıyor)",
     offBore: "Eksen sapması °",
     fCategory: "Kategori",
     fMeanRcs: "Ortalama RCS",

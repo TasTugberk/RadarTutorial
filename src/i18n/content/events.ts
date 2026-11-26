@@ -22,7 +22,7 @@ function trMessage(e: SimEvent, scenario?: Scenario): string {
     case "SCENARIO_STARTED":
       return `${p.scenarioId}${scn ? ` (${scn.name})` : ""} senaryosu ${p.seed} tohumuyla başlatıldı.`;
     case "SCENARIO_COMPLETED":
-      return `Senaryo tanımlı süresinin sonuna geldi. Toplam ${p.detections} tespit, ${p.tracksCreated} iz ve ${p.pdwRecords} PDW kaydı üretildi.`;
+      return `Senaryo tanımlı süresinin sonuna geldi. Toplam ${p.detections} tespit, ${p.tracksCreated} iz ve ${p.pdwRecords} DTK kaydı üretildi.`;
     case "SCENARIO_NOTE":
       if (e.origin === "operator") return "Operatör, enjekte edilen hataları ve gizli olayları görünür hâle getirdi.";
       return timelineNote(p.timelineEntryId) ?? e.message;

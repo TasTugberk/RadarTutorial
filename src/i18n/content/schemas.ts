@@ -71,7 +71,7 @@ const SCHEMA_DOCS_TR: Record<SchemaName, SchemaDocTr> = {
   },
   PdwRecord: {
     producer: "Pasif Alıcı",
-    description: "Yayıcı taşıyan bir hedeften alınan tek darbe için sentetik, darbe tanımlayıcı kelimesi (PDW) benzeri kayıt. Değerler bir alıcıdan yakalanmamış, üretilmiştir. Alıcı her adımda 4 kez, 2'şer darbelik demet kaydeder.",
+    description: "Yayıcı taşıyan bir hedeften alınan tek darbe için sentetik, darbe tanımlama kelimesi (DTK) kaydı. Değerler bir alıcıdan yakalanmamış, üretilmiştir. Alıcı her adımda 4 kez, 2'şer darbelik demet kaydeder.",
     fields: {
       id: "PDW-nnnnnnn; üretim sırasına göre verilir.",
       schemaVersion: "Her zaman pdw-syn/1.0.",
@@ -109,7 +109,7 @@ const SCHEMA_DOCS_TR: Record<SchemaName, SchemaDocTr> = {
   },
   EmitterProfile: {
     producer: "Yayıcı ve Hedef Kütüphanesi",
-    description: "PDW benzeri kayıtların üretimini belirleyen sentetik yayıcı profili. Değerler uydurmadır, yalnızca örnek amaçlıdır.",
+    description: "DTK kayıtlarının üretimini belirleyen sentetik yayıcı profili. Değerler uydurmadır, yalnızca örnek amaçlıdır.",
     fields: {
       rfSetMHz: "RF kanalları. Birden fazla kanal varsa yayıcı darbeden darbeye frekans atlar.",
       priSequenceUs: "Kademeli PRI dizisi.",

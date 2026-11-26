@@ -3,6 +3,7 @@ import { Play, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { XYChart } from "@/components/charts/XYChart";
+import { CourseProgress } from "@/components/lessons/CourseProgress";
 import { useStartScenario } from "@/components/shell/useStartScenario";
 import { ConfirmDialog } from "@/components/ui/Dialog";
 import { DataTable } from "@/components/ui/DataTable";
@@ -19,7 +20,7 @@ import { toast } from "@/store/toast";
 const M = messages({
   en: {
     title: "Training Progress",
-    description: "Progress is based on completed objectives, understanding checks and recorded scenario results, stored locally in this browser.",
+    description: "Progress is based on completed lessons, objectives, understanding checks and recorded scenario results, stored locally in this browser.",
     reset: "Reset progress",
     scenarios: "Scenarios",
     colScenario: "Scenario",
@@ -53,12 +54,12 @@ const M = messages({
     withFlags: "With anomaly flags",
     openSaved: "Open Saved Sessions →",
     confirmTitle: "Reset training progress?",
-    confirmBody: "Completed objectives, understanding checks, glossary marks, page visits, scenario results and recently inspected items are cleared. Saved sessions and custom scenarios are kept.",
+    confirmBody: "Lesson tasks and answers, completed objectives, understanding checks, glossary marks, page visits, scenario results and recently inspected items are cleared. Saved sessions and custom scenarios are kept.",
     cleared: "Training progress cleared. Saved sessions were kept.",
   },
   tr: {
     title: "Eğitim İlerlemesi",
-    description: "İlerleme; tamamladığınız görevlerden, anlama sorularından ve kaydedilen senaryo sonuçlarından hesaplanır. Tüm ilerleme bilgisi bu tarayıcıda yerel olarak tutulur.",
+    description: "İlerleme; tamamladığınız derslerden, görevlerden, anlama sorularından ve kaydedilen senaryo sonuçlarından hesaplanır. Tüm ilerleme bilgisi bu tarayıcıda yerel olarak tutulur.",
     reset: "İlerlemeyi sıfırla",
     scenarios: "Senaryolar",
     colScenario: "Senaryo",
@@ -92,7 +93,7 @@ const M = messages({
     withFlags: "Anomali işaretli",
     openSaved: "Kayıtlı Oturumlar'ı aç →",
     confirmTitle: "Eğitim ilerlemesi sıfırlansın mı?",
-    confirmBody: "Tamamlanan görevler, anlama soruları, sözlük işaretleri, sayfa ziyaretleri, senaryo sonuçları ve son incelenen öğeler silinir. Kayıtlı oturumlara ve özel senaryolara dokunulmaz.",
+    confirmBody: "Ders görevleri ve yanıtları, tamamlanan senaryo görevleri, anlama soruları, sözlük işaretleri, sayfa ziyaretleri, senaryo sonuçları ve son incelenen öğeler silinir. Kayıtlı oturumlara ve özel senaryolara dokunulmaz.",
     cleared: "Eğitim ilerlemesi silindi. Kayıtlı oturumlar korundu.",
   },
 });
@@ -129,6 +130,7 @@ export default function ProgressPage() {
         }
       />
       <div className="grid gap-4 p-5 xl:grid-cols-3">
+        <CourseProgress className="xl:col-span-3" />
         <Panel title={m.scenarios} className="xl:col-span-2" bodyClassName="p-0">
           <table className="w-full text-xs">
             <thead className="bg-raised text-left text-muted">

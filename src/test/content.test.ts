@@ -6,7 +6,9 @@ import { localizedPaths } from "@/i18n/content/paths";
 import { QUIZ, quizFor } from "@/i18n/content/quiz";
 import { localizeScenario, scenarioIntent } from "@/i18n/content/scenarios";
 import { eventMessage } from "@/i18n/content/events";
+import { LESSONS, findLesson } from "@/lessons";
 import { GLOSSARY, GLOSSARY_BY_ID } from "@/lib/domain/glossary";
+import { LESSON_MODULES, lessonKeys } from "@/lib/lessons/types";
 import { OBJECTIVE_CHECKS } from "@/lib/sim/objectives";
 import { LEARNING_PATHS } from "@/lib/sim/paths";
 import { BUILTIN_SCENARIOS, findScenario } from "@/lib/sim/scenarios";
@@ -31,6 +33,7 @@ describe("learning content", () => {
   it("learning paths and glossary links point to things that exist", () => {
     for (const p of LEARNING_PATHS)
       for (const st of p.steps) {
+        if (st.kind === "lesson") expect(findLesson(st.lessonId), st.id).toBeDefined();
         if (st.kind === "scenario") expect(findScenario(st.scenarioId), st.id).toBeDefined();
         if (st.kind === "concept") for (const g of st.glossaryIds) expect(GLOSSARY_BY_ID.has(g), `${st.id} ${g}`).toBe(true);
       }
@@ -40,6 +43,41 @@ describe("learning content", () => {
   it("covers the three parts of electronic warfare", () => {
     for (const id of ["ew", "es", "ea", "ep", "noise-jamming", "burn-through", "deinterleaving", "emitter-identification"]) expect(GLOSSARY_BY_ID.has(id), id).toBe(true);
     expect(BUILTIN_SCENARIOS.some((s) => (s.jammers ?? []).length > 0)).toBe(true);
+  });
+});
+
+describe("foundation lessons", () => {
+  it("has unique lesson, task and question IDs, and every module has lessons", () => {
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length);
+    const keys = LESSONS.flatMap(lessonKeys);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const m of LESSON_MODULES) expect(LESSONS.some((l) => l.module === m.id), m.id).toBe(true);
+  });
+
+  it("gives every lesson something to do and something to answer, in both languages", () => {
+    for (const l of LESSONS) {
+      expect(l.taskIds.length, l.id).toBeGreaterThanOrEqual(3);
+      expect(l.quiz.length, l.id).toBeGreaterThanOrEqual(2);
+      expect(l.title.tr, l.id).not.toBe(l.title.en);
+      expect(l.summary.tr, l.id).not.toBe(l.summary.en);
+      for (const q of l.quiz) {
+        expect(q.id.startsWith(`${l.id}.`), q.id).toBe(true);
+        expect(q.text.tr.options.length, q.id).toBe(q.text.en.options.length);
+        expect(q.text.tr.question, q.id).not.toBe(q.text.en.question);
+        expect(q.correct, q.id).toBeGreaterThanOrEqual(0);
+        expect(q.correct, q.id).toBeLessThan(q.text.en.options.length);
+      }
+    }
+    expect(new Set(LESSONS.flatMap((l) => l.quiz.map((q) => q.correct))).size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("links only to glossary entries, scenarios and pages that exist", () => {
+    const routes = new Set(NAV.flatMap((g) => g.items).map((i) => i.href));
+    for (const l of LESSONS) {
+      for (const g of l.glossary ?? []) expect(GLOSSARY_BY_ID.has(g), `${l.id} ${g}`).toBe(true);
+      for (const s of l.scenarios ?? []) expect(findScenario(s), `${l.id} ${s}`).toBeDefined();
+      for (const p of l.pages ?? []) expect(routes.has(p), `${l.id} ${p}`).toBe(true);
+    }
   });
 });
 

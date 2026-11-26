@@ -1,5 +1,5 @@
 "use client";
-import { BookText, CheckCircle2, Circle, FileText, Play } from "lucide-react";
+import { BookText, CheckCircle2, Circle, FileText, Play, School } from "lucide-react";
 import Link from "next/link";
 import { useStartScenario } from "@/components/shell/useStartScenario";
 import { Badge, Button, PageHeader, Panel } from "@/components/ui/primitives";
@@ -14,7 +14,7 @@ const M = messages({
   en: {
     title: "Learning Paths",
     description:
-      "Ordered topics that link scenarios, pages and glossary concepts. A step is complete when its scenario's objectives and understanding checks are done, its page has been visited, or its concepts are marked as read.",
+      "Ordered topics that link lessons, scenarios, pages and glossary concepts. A step is complete when its lesson's tasks and questions are done, its scenario's objectives and understanding checks are done, its page has been visited, or its concepts are marked as read.",
     steps: (n: number, total: number) => `${n}/${total} steps`,
     complete: "complete",
     notComplete: "not complete",
@@ -26,7 +26,7 @@ const M = messages({
   tr: {
     title: "Öğrenme Yolları",
     description:
-      "Senaryoları, sayfaları ve sözlük kavramlarını birbirine bağlayan sıralı konular. Senaryosunun görevleri ve anlama soruları bitirildiğinde, sayfası ziyaret edildiğinde ya da kavramları okundu olarak işaretlendiğinde adım tamamlanmış sayılır.",
+      "Dersleri, senaryoları, sayfaları ve sözlük kavramlarını birbirine bağlayan sıralı konular. Dersinin görevleri ve soruları tamamlandığında, senaryosunun görevleri ve anlama soruları bitirildiğinde, sayfası ziyaret edildiğinde ya da kavramları okundu olarak işaretlendiğinde adım tamamlanmış sayılır.",
     steps: (n: number, total: number) => `${n}/${total} adım`,
     complete: "tamamlandı",
     notComplete: "tamamlanmadı",
@@ -38,8 +38,8 @@ const M = messages({
 });
 
 const KIND = {
-  en: { scenario: "scenario", page: "page", concept: "concept" },
-  tr: { scenario: "senaryo", page: "sayfa", concept: "kavram" },
+  en: { lesson: "lesson", scenario: "scenario", page: "page", concept: "concept" },
+  tr: { lesson: "ders", scenario: "senaryo", page: "sayfa", concept: "kavram" },
 } as const;
 
 export default function LearningPathsPage() {
@@ -98,6 +98,10 @@ export default function LearningPathsPage() {
                           >
                             {m.start}
                           </Button>
+                        ) : s.kind === "lesson" ? (
+                          <Link href={`/learn/lessons/${s.lessonId}`} className="inline-flex h-7 items-center gap-1 rounded border border-line-strong bg-raised px-2 text-xs hover:bg-hover">
+                            <School size={13} aria-hidden /> {m.open}
+                          </Link>
                         ) : s.kind === "page" ? (
                           <Link href={s.href} className="inline-flex h-7 items-center gap-1 rounded border border-line-strong bg-raised px-2 text-xs hover:bg-hover">
                             <FileText size={13} aria-hidden /> {m.open}

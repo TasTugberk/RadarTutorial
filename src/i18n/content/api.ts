@@ -48,7 +48,7 @@ const API_TR: Record<string, EndpointDocTr> = {
     },
   },
   "GET /records": {
-    summary: "Verilen adım aralığındaki PDW benzeri kayıtlar.",
+    summary: "Verilen adım aralığındaki DTK kayıtları.",
     query: { "fromTick / toTick / limit": "Adım aralığı ve öğe sınırı." },
   },
   "GET /config": {

@@ -230,9 +230,9 @@ const GLOSSARY_TR: Record<string, Tr> = {
     formula: "Nokta karıştırıcının güç seyrelmesi ≈ 10·log₁₀(çevik bant ÷ karıştırıcı bant genişliği) dB.",
   },
   pdw: {
-    term: "PDW benzeri kayıt",
+    term: "DTK kaydı (PDW)",
     short: "Yakalanan tek bir darbe; birkaç ölçülmüş değerle tanımlanır.",
-    long: "Darbe tanımlayıcı kelimesi (PDW), alıcının bir darbe için ölçtüğü değerleri sıralar: varış zamanı, frekans, darbe genişliği, genlik ve geliş açısı. Bu simülatörde PDW'ler, basitleştirilmiş bir alıcı modeliyle sentetik yayıcılardan üretilir.",
+    long: "Darbe tanımlama kelimesi (DTK), alıcının bir darbe için ölçtüğü değerleri sıralar: varış zamanı, frekans, darbe genişliği, genlik ve geliş açısı. İngilizce kaynaklarda pulse descriptor word (PDW) olarak geçer. Bu simülatörde DTK'lar, basitleştirilmiş bir alıcı modeliyle sentetik yayıcılardan üretilir.",
     why: "ED işleme bu kayıtların akışı üzerinde çalışır; gerçek sistemlerde saniyede milyonlarca kayıt gelir.",
   },
   deinterleaving: {

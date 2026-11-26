@@ -10,6 +10,7 @@ import { allScenarios, getRunner, useSim } from "@/store/sim";
 import { messages, useLocale, useMessages } from "@/i18n";
 import { useGlossary } from "@/i18n/content/glossary";
 import { localizeScenario } from "@/i18n/content/scenarios";
+import { LESSONS } from "@/lessons";
 import { useNav } from "./nav";
 
 const M = messages({
@@ -20,10 +21,11 @@ const M = messages({
     records: "PDW-style records",
     targets: "Targets (truth)",
     scenarios: "Scenarios",
+    lessons: "Lessons",
     pages: "Pages",
     glossary: "Glossary",
     created: (t: string) => `created ${t}`,
-    label: "Search IDs, events, scenarios, pages and glossary",
+    label: "Search IDs, events, lessons, scenarios, pages and glossary",
     placeholder: "Search TRK-, DET-, EVT-, scenarios…  (/)",
     noMatches: "No matches.",
     noMatchesNoSession: "No matches (start a session to search tracks, detections and events).",
@@ -32,13 +34,14 @@ const M = messages({
     tracks: "İzler",
     detections: "Tespitler",
     events: "Olaylar",
-    records: "PDW benzeri kayıtlar",
+    records: "DTK kayıtları",
     targets: "Hedefler (gerçek durum)",
     scenarios: "Senaryolar",
+    lessons: "Dersler",
     pages: "Sayfalar",
     glossary: "Sözlük",
     created: (t: string) => `oluşturulma: ${t}`,
-    label: "Kimlik, olay, senaryo, sayfa ve sözlük araması",
+    label: "Kimlik, olay, ders, senaryo, sayfa ve sözlük araması",
     placeholder: "TRK-, DET-, EVT-, senaryo ara…  (/)",
     noMatches: "Sonuç bulunamadı.",
     noMatchesNoSession: "Sonuç bulunamadı. İzlerde, tespitlerde ve olaylarda arama yapmak için bir oturum başlatın.",
@@ -128,6 +131,9 @@ export function GlobalSearch() {
     for (const s of allScenarios().map((x) => localizeScenario(x, locale))) {
       if (s.id.toLowerCase().includes(term) || s.name.toLowerCase().includes(term))
         out.push({ key: s.id, group: m.scenarios, label: `${s.id} ${s.name}`, detail: locale === "tr" ? (DIFFICULTY_TR[s.difficulty] ?? s.difficulty) : s.difficulty, run: () => router.push(`/learn/scenarios?focus=${s.id}`) });
+    }
+    for (const l of LESSONS) {
+      if (l.title[locale].toLowerCase().includes(term) || l.id.includes(term)) out.push({ key: `l-${l.id}`, group: m.lessons, label: l.title[locale], detail: l.summary[locale], run: () => router.push(`/learn/lessons/${l.id}`) });
     }
     for (const n of nav.flatMap((g) => g.items)) {
       if (n.label.toLowerCase().includes(term)) out.push({ key: n.href, group: m.pages, label: n.label, detail: n.description, run: () => router.push(n.href) });

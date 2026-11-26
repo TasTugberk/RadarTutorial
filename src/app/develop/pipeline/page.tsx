@@ -147,12 +147,12 @@ const STAGE_TR: Record<string, { name: string; responsibility: string; countLabe
   },
   "passive-receiver": {
     name: "Pasif Alıcı",
-    responsibility: "Yayıcı taşıyan hedefler için PDW benzeri kayıt üretir. Hesaba yayıcının tarama kazancı, serbest uzay kaybı, alıcı duyarlılık eşiği ve ölçüm gürültüsü girer.",
+    responsibility: "Yayıcı taşıyan hedefler için DTK kaydı üretir. Hesaba yayıcının tarama kazancı, serbest uzay kaybı, alıcı duyarlılık eşiği ve ölçüm gürültüsü girer.",
     countLabel: "üretilen kayıt",
   },
   "es-processor": {
     name: "ED İşlemcisi",
-    responsibility: "PDW benzeri kayıtları geliş açısına ve darbe genişliğine göre yayıcı izlerine ayırır, RF kanallarını ve PRI desenini ölçer. Ardından her izi kataloglanmış ED kütüphanesiyle karşılaştırıp puanlar; sonuç bir kimlik ya da “bilinmiyor” olur.",
+    responsibility: "DTK kayıtlarını geliş açısına ve darbe genişliğine göre yayıcı izlerine ayırır, RF kanallarını ve PRI desenini ölçer. Ardından her izi kataloglanmış ED kütüphanesiyle karşılaştırıp puanlar; sonuç bir kimlik ya da “bilinmiyor” olur.",
     countLabel: "görünüm anındaki yayıcı izi",
     input: "PdwRecord[], EmitterProfile[] (ED kütüphanesi)",
     output: "EmitterTrackSnapshot, es SimEvent'leri",

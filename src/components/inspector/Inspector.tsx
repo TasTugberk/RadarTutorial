@@ -259,7 +259,7 @@ const M = messages({
     emitterCorr: "Yayıcı korelasyonu (çıkarsanmış)",
     inferredNotRecorded: "Kayıt değil, çıkarsama",
     emitterCorrBody: (n: number, off: string, rf: string) =>
-      `Son taramada ${n} PDW benzeri kaydın AOA değeri, izin kerterizinden en fazla 3σ uzakta (ortalama sapma ${off}°, ortalama RF ${rf} MHz). Simülatör yayıcıları izlerle ilişkilendirmez; bu korelasyon yalnızca gösterim amacıyla hesaplanır.`,
+      `Son taramada ${n} DTK kaydının AOA değeri, izin kerterizinden en fazla 3σ uzakta (ortalama sapma ${off}°, ortalama RF ${rf} MHz). Simülatör yayıcıları izlerle ilişkilendirmez; bu korelasyon yalnızca gösterim amacıyla hesaplanır.`,
     majoritySource: "Baskın kaynak",
     purity: "Saflık",
     truthDerived: "Bu değerler, ilişkilendirilen tespitlerin gerçek durum alanlarından türetilir. İz takipçisi bunları hiçbir zaman görmez.",
@@ -340,7 +340,7 @@ const M = messages({
     noLabelled: "Baskın kaynağı bu hedef olan iz henüz yok.",
     unknownRecord: (id: string) => `Bilinmeyen kayıt: ${id}.`,
     syntheticPdw: "sentetik · pdw-syn/1.0",
-    recordSubtitle: "Pasif alıcı modelinin ürettiği PDW benzeri kayıt",
+    recordSubtitle: "Pasif alıcı modelinin ürettiği DTK kaydı",
     modulation: "Modülasyon",
     carrierTarget: "Taşıyıcı hedef",
     offBoresight: "Bakış ekseninden sapma",

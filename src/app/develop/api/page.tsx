@@ -112,7 +112,7 @@ const DOCS: Record<Locale, { conventions: ReactNode[]; apiIntro: ReactNode; faul
   tr: {
     conventions: [
       <><b className="text-fg">Zaman tabanı:</b> senaryo başlangıcından bu yana geçen simülasyon saniyesi (T+). Motor 0,1 s&apos;lik adımlarla ilerler; her kayıtta hem {code("tick")} hem {code("t")} bulunur.</>,
-      <><b className="text-fg">Kanonik birimler:</b> metre, m/s, derece (kerteriz 0° = kuzey, saat yönünde), dB/dBm. PDW benzeri alanlar, adlarında belirtildiği gibi MHz ve µs kullanır. Gösterim için birim dönüşümü (km/NM, kn) yalnızca arayüzün biçimlendirme katmanında yapılır.</>,
+      <><b className="text-fg">Kanonik birimler:</b> metre, m/s, derece (kerteriz 0° = kuzey, saat yönünde), dB/dBm. DTK alanları, adlarında belirtildiği gibi MHz ve µs kullanır. Gösterim için birim dönüşümü (km/NM, kn) yalnızca arayüzün biçimlendirme katmanında yapılır.</>,
       <><b className="text-fg">Koordinatlar:</b> radar orijindedir; x doğuyu, y kuzeyi gösterir. Radyal hız, hedef uzaklaşırken pozitiftir.</>,
       <><b className="text-fg">Kalıcı kimlikler:</b> TGT-nn, DET-nnnnnn, TRK-nnnn, EVT-nnnnnn, OPR-nnnn, PDW-nnnnnnn, SCAN-nnnn, PCH-nnnn. Senaryo, tohum ve operatörün parametre değişiklikleri aynı kaldıkça simülasyon kimlikleri de aynı üretilir.</>,
       <><b className="text-fg">Gerçek durum alanları</b> ({code("truth.*")}) yalnızca simülasyonda vardır. Sahadaki bir işleme zincirinde bu alanlar bulunmaz.</>,

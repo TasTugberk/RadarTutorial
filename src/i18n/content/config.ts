@@ -55,7 +55,7 @@ const GROUPS_TR: Record<ParamGroup, GroupText> = {
     description: "Senaryodaki kargaşa bölgeleri, kargaşa filtresi ve basit bir atmosferik kayıp terimi.",
   },
   esm: {
-    title: "Pasif alıcı (PDW benzeri kayıtlar)",
+    title: "Pasif alıcı (DTK kayıtları)",
     description: "Radarla aynı yerde bulunan sentetik alıcı. Yayıcı taşıyan hedeflerin darbelerini kaydeder.",
   },
   ep: {
@@ -160,12 +160,12 @@ const PARAMS_TR: Record<ConfigPath, Omit<ParamText, "unit"> & { unit?: string }>
   },
   "esm.sensitivityDbm": {
     label: "Alıcı duyarlılığı",
-    description: "Bu güç seviyesinin altında gelen darbeler için PDW benzeri kayıt oluşturulmaz.",
+    description: "Bu güç seviyesinin altında gelen darbeler için DTK kaydı oluşturulmaz.",
     effect: "Değer düştükçe daha zayıf darbeler de kaydedilir (ör. yayıcı yan lobları).",
   },
   "esm.aoaSigmaDeg": {
     label: "AOA ölçümü σ",
-    description: "PDW benzeri kayıtlardaki geliş açısı (AOA) alanının 1-σ gürültüsü.",
+    description: "DTK kayıtlarındaki geliş açısı (AOA) alanının 1-σ gürültüsü.",
     effect: "Değer büyüdükçe AOA saçılım grafiği yayılır ve birbirine yakın kerterizdeki yayıcıları ayırmak zorlaşır.",
   },
   "ep.frequencyAgility": {
@@ -308,7 +308,7 @@ const EFFECT_WORDS_TR: Record<keyof typeof EFFECT_WORDS, string> = { never: "ula
 const QUALITATIVE_TR: Record<keyof typeof QUALITATIVE_TEXTS, string> = {
   unpredictable:
     "Model bu etkiyi sayısal olarak öngöremez. Değişiklikten sonra ilişkilendirme olaylarını, yenilikleri (ölçüm artıklarını) ve iz sürekliliğini gözleyin.",
-  esm: "Bu parametre yalnızca PDW benzeri kayıt üretimini etkiler (kayıt sayısı ve AOA saçılımı). Model sayısal bir özet öngörmez.",
+  esm: "Bu parametre yalnızca DTK kaydı üretimini etkiler (kayıt sayısı ve AOA saçılımı). Model sayısal bir özet öngörmez.",
   none: "Bu parametre için hesaplanmış etki yok. Davranışını görmek için oturumu izleyin.",
 };
 

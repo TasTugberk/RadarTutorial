@@ -48,7 +48,7 @@ const M = messages({
     track: (id: string, state: string) => `İz ${id} (${state})`,
     detection: (id: string) => `Tespit ${id}`,
     event: (id: string, type: string) => `Olay ${id} ${type}`,
-    record: (id: string) => `PDW kaydı ${id}`,
+    record: (id: string) => `DTK kaydı ${id}`,
     emitter: (id: string, identity: string) => `Yayıcı izi ${id} (${identity})`,
     unidentified: "tanımlanmadı",
     target: (id: string) => `Hedef ${id} (gerçek durum)`,

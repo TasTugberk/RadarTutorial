@@ -18,7 +18,7 @@ export const PROFILES_TR: Record<string, ProfileText> = {
   },
   "TP-FW-B": {
     name: "Sentetik sabit kanat B (yayıcılı)",
-    description: "Sentetik EM-A yayıcısını taşıyan sabit kanat profili. PDW benzeri kayıtların gösteriminde kullanılır.",
+    description: "Sentetik EM-A yayıcısını taşıyan sabit kanat profili. DTK kayıtlarının gösteriminde kullanılır.",
   },
   "TP-RW-A": {
     name: "Sentetik döner kanat A",

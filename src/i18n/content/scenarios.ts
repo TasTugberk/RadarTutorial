@@ -40,7 +40,7 @@ export const CONCEPTS_TR: Record<string, string> = {
   "multi-target tracking": "çoklu hedef takibi",
   "radial velocity": "radyal hız",
   "kinematic class": "kinematik sınıf",
-  "PDW-style records": "PDW benzeri kayıtlar",
+  "PDW-style records": "DTK kayıtları",
   "data association": "veri ilişkilendirme",
   "association gate": "ilişkilendirme kapısı",
   "range resolution": "menzil çözünürlüğü",
@@ -102,12 +102,12 @@ const SCENARIOS_TR: Record<string, ScenarioTr> = {
     name: "Çoklu Hedef Takibi",
     purpose: "Farklı sınıflardaki birkaç hedefi inceleyin, iz geçmişlerini karşılaştırın.",
     briefing:
-      "Kapsama alanında beş sentetik nesne hareket ediyor; bunlardan biri sonradan ortaya çıkar. İkisinde sentetik yayıcı bulunduğu için pasif alıcı bu ikisi için PDW benzeri kayıtlar da üretir. Birkaç izi inceleyin; kinematik sınıflarını, radyal hızlarını ve güncelleme geçmişlerini karşılaştırın. Yayıcı kayıtlarını görmek için Sinyal Analizi Tezgâhı'nı açın.",
+      "Kapsama alanında beş sentetik nesne hareket ediyor; bunlardan biri sonradan ortaya çıkar. İkisinde sentetik yayıcı bulunduğu için pasif alıcı bu ikisi için DTK kayıtları da üretir. Birkaç izi inceleyin; kinematik sınıflarını, radyal hızlarını ve güncelleme geçmişlerini karşılaştırın. Yayıcı kayıtlarını görmek için Sinyal Analizi Tezgâhı'nı açın.",
     completionCriteria: "Senaryo T+00:03:00'da sona ermeden tüm görevleri tamamlayın.",
     objectives: {
       "SCN-02.o1": { text: "En az dört farklı hedef için onaylı iz elde edin.", hint: "Simülasyonu çalışır durumda bırakın. Hızlı ve yavaş hedefler farklı zamanlarda onaylanır." },
       "SCN-02.o2": { text: "En az üç farklı izin geçmişini inceleyin.", hint: "İzler sekmesinden izleri seçin ve denetçideki Geçmiş bölümünü okuyun." },
-      "SCN-02.o3": { text: "Sinyal Analizi Tezgâhı'nı açın ve PDW benzeri kayıtlardan birini seçin.", hint: "Analiz → Sinyal Analizi sayfasını açın, ardından kayıt tablosunda bir satıra tıklayın." },
+      "SCN-02.o3": { text: "Sinyal Analizi Tezgâhı'nı açın ve DTK kayıtlarından birini seçin.", hint: "Analiz → Sinyal Analizi sayfasını açın, ardından kayıt tablosunda bir satıra tıklayın." },
     },
     expected: {
       "EXP-01": "En az dört hedef onaylı izle takip edilir",
@@ -242,7 +242,7 @@ const SCENARIOS_TR: Record<string, ScenarioTr> = {
       "SCN-08.o1": { text: "Tanımlanmış bir yayıcı izi seçin; kimliğini ve eşleşme puanını okuyun.", hint: "Ekrandaki kesikli kerteriz çizgilerinden birine tıklayın ya da alttaki ED yayıcıları sekmesinden bir satır seçin." },
       "SCN-08.o2": { text: "ED kütüphanesinin tanımlayamadığı yayıcıyı bulun.", hint: "EMITTER_UNKNOWN olayına ya da 'bilinmiyor' olarak işaretlenmiş yayıcı izine bakın." },
       "SCN-08.o3": { text: "Aynı kimliği taşıyan iki farklı yayıcı izi seçin.", hint: "Tür aynı; platformlar ve kerterizler farklı." },
-      "SCN-08.o4": { text: "Frekans çevik yayıcıya ait PDW benzeri kayıtlardan birini seçin.", hint: "Sinyal Analizi → kayıt tablosu. Bu yayıcının RF değeri darbeden darbeye değişir." },
+      "SCN-08.o4": { text: "Frekans çevik yayıcıya ait DTK kayıtlarından birini seçin.", hint: "Sinyal Analizi → kayıt tablosu. Bu yayıcının RF değeri darbeden darbeye değişir." },
     },
     expected: {
       "EXP-01": "En az dört yayıcı izi kütüphaneden tanımlanır",

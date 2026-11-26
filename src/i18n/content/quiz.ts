@@ -137,7 +137,7 @@ export const QUIZ: QuizQuestion[] = [
         question: "Yayıcı kayıtları ile radar izi arasındaki bağlantı neden 'çıkarım' olarak etiketlenir?",
         options: [
           "Pasif alıcı yalnızca yönü ölçer; bu yönü izin kerterizine eşlemek ölçüm değil, yorumdur.",
-          "PDW benzeri kayıtlar tespitlerden daha az doğrudur.",
+          "DTK kayıtları tespitlerden daha az doğrudur.",
           "Yayıcılar sentetiktir.",
           "Kayıtlar tespitlerden daha geç gelir.",
         ],

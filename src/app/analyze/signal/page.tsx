@@ -124,7 +124,7 @@ const M = messages({
   tr: {
     title: "Sinyal Analizi Tezgâhı",
     noSessionWhat: "Sinyal Analizi Tezgâhı",
-    pdwRecords: "PDW benzeri kayıtlar",
+    pdwRecords: "DTK kayıtları",
     descMid: " sentetik pasif alıcıdan gelir, ",
     iqData: "I/Q verisi",
     descEnd:
@@ -140,7 +140,7 @@ const M = messages({
     pdwSchema: "PdwRecord şeması",
     noEmittersTitle: "Senaryoda yayıcı taşıyan hedef yok",
     noEmittersBody:
-      "PDW benzeri kayıtlar yalnızca profilinde sentetik yayıcı bulunan hedefler için üretilir. Yayıcı içeren senaryolar: 2, 3, 4, 6 ve 8. Aşağıdaki radar ölçüm geçmişini yine de her iz için kullanabilirsiniz.",
+      "DTK kayıtları yalnızca profilinde sentetik yayıcı bulunan hedefler için üretilir. Yayıcı içeren senaryolar: 2, 3, 4, 6 ve 8. Aşağıdaki radar ölçüm geçmişini yine de her iz için kullanabilirsiniz.",
     modFlag: (mod: string) => `modülasyon işareti: ${mod}`,
     aoaTitle: "Varış zamanına göre AOA",
     aoaPurpose: "Her kaydın geliş açısı. Farklı yayıcılar ayrı kerteriz çizgileri olarak görünür.",
@@ -152,7 +152,7 @@ const M = messages({
     rfPurpose: "Her kaydın taşıyıcı frekansı. Frekans çevik yayıcıların kayıtları birkaç kanala dağılır.",
     recordsSubtitle: (from: string, to: string, n: number) => `${from} → ${to} · ${n} kayıt`,
     syntheticPdw: "sentetik · pdw-syn/1.0",
-    recordsLabel: "Seçili penceredeki PDW benzeri kayıtlar",
+    recordsLabel: "Seçili penceredeki DTK kayıtları",
     recordId: "Kayıt kimliği",
     mod: "Mod.",
     noRecordsWindow: "Pencerede kayıt yok",
@@ -175,7 +175,7 @@ const M = messages({
     truthBefore: (em: string) => `Kaynak: ${em} yayıcısı, `,
     truthAfter: (off: string) => ` hedefi üzerinde; bakış ekseninden sapma ${off}°.`,
     iqTitle: "I/Q analizi",
-    selectPdw: "PDW benzeri bir kayıt seçin",
+    selectPdw: "Bir DTK kaydı seçin",
     selectPdwBody: "I/Q örnekleri, spektrum ve spektrogram, kayıt seçildiğinde o kayıt için sentezlenir.",
     iqError: "I/Q sentezlenemedi",
     iqFor: "",

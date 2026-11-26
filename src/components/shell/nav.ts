@@ -13,6 +13,7 @@ import {
   Library,
   type LucideIcon,
   Radar,
+  School,
   ScrollText,
   Settings,
   SlidersHorizontal,
@@ -38,6 +39,7 @@ export const NAV: NavGroup[] = [
     title: "Learn",
     items: [
       { href: "/", label: "Command Center", icon: LayoutDashboard, description: "Resume work or start a recommended scenario." },
+      { href: "/learn/lessons", label: "Foundations", icon: School, description: "Short interactive lessons on the ideas behind EW data." },
       { href: "/learn/paths", label: "Learning Paths", icon: GraduationCap, description: "Ordered topics linking scenarios, pages and concepts." },
       { href: "/learn/scenarios", label: "Scenario Library", icon: BookOpen, description: "Training scenarios with briefings and objectives." },
       { href: "/glossary", label: "Glossary", icon: BookText, description: "Definitions of domain terms used throughout the app." },
@@ -85,13 +87,14 @@ const GROUP_TR: Record<string, string> = { Learn: "Öğrenme", Simulate: "Simül
 
 const ITEM_TR: Record<string, { label: string; description: string }> = {
   "/": { label: "Komuta Merkezi", description: "Kaldığınız yerden devam edin ya da önerilen senaryoyu başlatın." },
+  "/learn/lessons": { label: "Temel Eğitim", description: "EH verisinin arkasındaki kavramları anlatan kısa, etkileşimli dersler." },
   "/learn/paths": { label: "Öğrenme Yolları", description: "Senaryoları, sayfaları ve kavramları birbirine bağlayan sıralı konular." },
   "/learn/scenarios": { label: "Senaryo Kütüphanesi", description: "Brifingi ve görevleri tanımlı eğitim senaryoları." },
   "/glossary": { label: "Sözlük", description: "Uygulamada geçen alan terimlerinin tanımları." },
   "/simulate/live": { label: "Canlı Radar", description: "PPI ekranı, izler, tespitler, olaylar ve denetçi." },
   "/simulate/lab": { label: "Senaryo Laboratuvarı", description: "Sentetik bileşenlerden senaryo kurun." },
   "/simulate/config": { label: "Radar Yapılandırması", description: "Model parametreleri, değer denetimi ve öngörülen etkiler." },
-  "/analyze/signal": { label: "Sinyal Analizi", description: "PDW benzeri kayıtlar, I/Q, spektrum ve spektrogram." },
+  "/analyze/signal": { label: "Sinyal Analizi", description: "DTK kayıtları, I/Q, spektrum ve spektrogram." },
   "/analyze/library": { label: "Yayıcı ve Hedef Kütüphanesi", description: "Sentetik hedef ve yayıcı profilleri." },
   "/analyze/events": { label: "Olay Denetçisi", description: "Simülasyon olaylarını adım adım izleyin ve filtreleyin." },
   "/analyze/debrief": { label: "Görev Değerlendirmesi", description: "Metrikler, beklenenle gözlenenin karşılaştırması ve zaman çizelgesi." },

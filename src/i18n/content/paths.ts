@@ -9,6 +9,7 @@ const PATHS_TR: Record<string, { title: string; audience: string; summary: strin
     audience: "Radar verisiyle yeni tanışan herkes",
     summary: "Üç temel kavramı (hedef, tespit, iz) birbirinden ayırın ve tespit eşiğinin kaçırılan hedeflerle yanlış alarmlar arasındaki dengeyi nasıl belirlediğini görün.",
     steps: {
+      "LP-1.0": { title: "Darbe: genişlik, aralık ve görev çevrimi", why: "Darbeli bir radarın yapabildiklerini ve yapamadıklarını belirleyen iki sayı." },
       "LP-1.1": { title: "Hedef, tespit, iz", why: "En yaygın yanılgı, bu üçünü aynı şey sanmaktır." },
       "LP-1.2": { title: "İlk Tespit", why: "Tespitlerin önce geçici bir iz oluşturduğunu, izin ardından onaylandığını izleyin." },
       "LP-1.3": { title: "Radar Yapılandırması", why: "Tespit eşiği ve hassasiyetin tespit menzilini ve yanlış alarmları nasıl değiştirdiğini görün." },
@@ -31,8 +32,10 @@ const PATHS_TR: Record<string, { title: string; audience: string; summary: strin
     audience: "Yakalanan sinyallerle ya da ED verisiyle çalışan herkes",
     summary: "Pasif alıcının diğer radarları nasıl aldığı, karışık darbelerin yayıcılara nasıl ayrıldığı ve yayıcıların kütüphaneyle karşılaştırılarak nasıl tanımlandığı.",
     steps: {
+      "LP-3.0": { title: "DTK kaydı nedir?", why: "Bütün ED işlevlerinin başladığı kayıt." },
       "LP-3.1": { title: "EH, ED ve darbe tanımları", why: "Yakalanan sinyallerin terimleri." },
       "LP-3.2": { title: "Yayıcı ve Hedef Kütüphanesi", why: "ED sisteminin tanıdığı yayıcı türleri ve tanımadığı bir tür." },
+      "LP-3.25": { title: "Ayrıştırma: darbeleri yayıcılara ayırmak", why: "Simülatörün yaptığını izlemeden önce toleransları kendi elinizle deneyin." },
       "LP-3.3": { title: "Yayıcı Tanımlama", why: "Darbe ayrıştırma, tanımlama, aynı türü taşıyan platformlar ve bilinmeyen bir yayıcı." },
       "LP-3.4": { title: "Sinyal Analizi Tezgâhı", why: "Her yayıcı izinin arkasındaki kayıtları, darbe desenlerini ve spektrumları inceleyin." },
     },
@@ -42,6 +45,7 @@ const PATHS_TR: Record<string, { title: string; audience: string; summary: strin
     audience: "Karıştırılmış bir algılayıcının verisiyle karşılaşabilecek herkes",
     summary: "Gürültü karıştırmasının radar verisini nasıl etkilediği, karıştırılan hedeflerin kısa menzilde neden yeniden göründüğü ve koruma önlemlerinin ne kazandırdığı.",
     steps: {
+      "LP-4.0": { title: "Gürültü karıştırması ve burn-through menzili", why: "Hedefi ve karıştırıcı gücünü değiştirin, yankının nerede üstün geldiğini izleyin." },
       "LP-4.1": { title: "Karıştırma ve burn-through", why: "Karıştırma altında tespitler neden kaybolur, neden geri gelir." },
       "LP-4.2": { title: "Gürültü Karıştırması ve Burn-Through", why: "Öz koruma karıştırıcısı, uzak mesafe karıştırıcısı ve bir karşı tedbir." },
       "LP-4.3": { title: "Elektronik koruma", why: "Mücadelenin radar tarafı." },

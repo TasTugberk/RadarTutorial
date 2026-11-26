@@ -30,7 +30,7 @@ const COLLECTIONS_TR: Record<CollectionId, { label: string; description: string 
   detections: { label: "Tespitler", description: "Tespit kayıtları (det-syn/1.0)." },
   tracks: { label: "İzler (özet)", description: "Her iz kaydı için tek satır: iz yaşam döngüsünün özeti." },
   events: { label: "Olaylar", description: "Simülasyon ve operatör olayları (gizli olaylar, oturum açığa çıkarılmadıkça listelenmez)." },
-  records: { label: "PDW benzeri kayıtlar", description: "Pasif alıcı kayıtları (pdw-syn/1.0)." },
+  records: { label: "DTK kayıtları", description: "Pasif alıcı kayıtları (pdw-syn/1.0)." },
   paramChanges: { label: "Parametre değişiklikleri", description: "Operatörün ve senaryonun yaptığı yapılandırma değişiklikleri." },
   targets: { label: "Senaryo hedefleri (gerçek durum)", description: "Senaryoda tanımlı hedefler." },
 };

@@ -76,7 +76,7 @@ came first.
 ### Grammar details
 
 - Suffixes after IDs, codes and acronyms take an apostrophe and follow how the last part is read
-  aloud in Turkish: `SCN-07'de`, `TRACK_LOST olayını`, `PRI'ı`, `SNR'ı`, `PDW'yi`, `RF'yi`,
+  aloud in Turkish: `SCN-07'de`, `TRACK_LOST olayını`, `PRI'ı`, `SNR'ı`, `DTK'yı`, `RF'yi`,
   `J/N'yi`, `T+00:40'ta`. When unsure, put the code before a noun ("TRACK_LOST olayı") so the
   suffix lands on a Turkish word.
 - Interpolated values: build the whole sentence around the value so the suffix does not depend on
@@ -117,7 +117,7 @@ first time it appears in a text where the reader will meet the acronym on screen
 | pulse / pulse width | darbe / darbe genişliği (PW) |
 | pulse repetition interval / frequency | darbe tekrarlama aralığı (PRI) / darbe tekrarlama frekansı (PRF) |
 | PRI type: fixed / jittered / staggered | sabit / titreşimli / kademeli |
-| pulse descriptor word | darbe tanımlayıcı kelimesi (PDW) |
+| pulse descriptor word (PDW) | darbe tanımlama kelimesi (DTK) |
 | time / angle of arrival | varış zamanı (TOA) / geliş açısı (AOA) |
 | signal-to-noise ratio / jam-to-noise ratio | sinyal-gürültü oranı (SNR) / karıştırma-gürültü oranı (J/N) |
 | radar cross section | radar kesit alanı (RKA) |
@@ -156,7 +156,7 @@ first time it appears in a text where the reader will meet the acronym on screen
 | beam opportunity | hüzme fırsatı |
 | merged detection | birleşik tespit |
 | off-boresight angle | bakış ekseninden sapma açısı |
-| PDW-style record | PDW benzeri kayıt |
+| PDW-style record, PDW record | DTK kaydı |
 | payload / endpoint (developer pages) | payload / endpoint |
 | generator defect (deliberately broken data) | kusur (keep "hata" for injected faults) |
 | inferred / inference | çıkarsanmış / çıkarsama |
@@ -167,6 +167,21 @@ first time it appears in a text where the reader will meet the acronym on screen
 | mission (operational sense) | operasyonel ihtiyaç — "görev" stays the training objective |
 | countermeasure | karşı tedbir |
 | check your understanding | Bilgi kontrolü (heading); anlama soruları (the questions) |
+| lesson / Foundations (course) / part | ders / Temel Eğitim / bölüm |
+| carrier frequency / wavelength / band | taşıyıcı frekans (RF) / dalga boyu / bant |
+| pulse amplitude | darbe genliği (PA) |
+| duty cycle | görev çevrimi |
+| intrapulse modulation / linear FM (chirp) / phase coding | darbe içi modülasyon / doğrusal frekans modülasyonu (LFM) / faz kodlama |
+| pulse compression | darbe sıkıştırma |
+| PDW stream | DTK akışı |
+| direction finding (DF) | yön bulma (DF) |
+| geolocation / triangulation | konumlandırma / kerteriz kesiştirme |
+| time difference of arrival (TDOA) | varış zamanı farkı (TDOA) |
+| baseline / error ellipse | baz hattı / hata elipsi |
+| radar warning receiver (RWR) / threat | radar ikaz alıcısı (RWR) / tehdit |
+| search / acquisition / track / guidance (radar mode) | arama / yakalama / takip / güdüm |
+| range gate pull-off (RGPO) / false target | menzil kapısı çalma (RGPO) / sahte hedef |
+| jam-to-signal ratio (J/S) / effective radiated power (ERP) | karıştırma/sinyal oranı (J/S) / etkin yayılan güç (ERP) |
 
-Keep these acronyms as they are: PPI, PDW, I/Q, PRF, PRI, SNR, RCS (RKA in prose), AOA, TOA, RF,
+Keep these acronyms as they are: PPI, I/Q, PRF, PRI, SNR, RCS (RKA in prose), AOA, TOA, RF,
 PW, PA, LFM, J/N, CFAR, SPJ, SOJ, M-of-N (write "N taramada M" in prose).

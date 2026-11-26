@@ -20,6 +20,16 @@ export const PAGE_INTENTS: Record<string, Record<Locale, PageIntent>> = {
       gains: ["Bir incelemeye bağlamı kaybetmeden kaldığınız yerden devam etmek.", "Henüz çalışmadığınız kavramları görmek."],
     },
   },
+  "/learn/lessons": {
+    en: {
+      intent: "The domain from the ground up: what a pulse record is, what its fields mean, and how records become emitters, directions and positions.",
+      gains: ["Know what each quantity in the data stands for and where it is used.", "Build intuition by changing a value and watching what follows, before meeting any formula."],
+    },
+    tr: {
+      intent: "Alanı temelden anlatır: DTK kaydı nedir, alanları ne anlama gelir, kayıtlardan yayıcılara, yönlere ve konumlara nasıl ulaşılır.",
+      gains: ["Verideki her büyüklüğün neyi ifade ettiğini ve nerede kullanıldığını bilmek.", "Formüllerle karşılaşmadan önce, bir değeri değiştirip sonucunu izleyerek sezgi kazanmak."],
+    },
+  },
   "/learn/paths": {
     en: {
       intent: "Ordered routes through scenarios, pages and concepts, grouped by the kind of code you work on.",
