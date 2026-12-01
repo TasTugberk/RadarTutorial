@@ -45,3 +45,9 @@ next-env.d.ts
 .claude/scheduled_tasks.lock
 # impeccable launcher downloads its platform binary on first run
 .claude/skills/impeccable/scripts/bin/
+
+# cache
+.cache
+.eslintcache
+.turbo
+.swc
