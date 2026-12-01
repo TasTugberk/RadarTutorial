@@ -7,6 +7,7 @@ import { QUIZ, quizFor } from "@/i18n/content/quiz";
 import { localizeScenario, scenarioIntent } from "@/i18n/content/scenarios";
 import { eventMessage } from "@/i18n/content/events";
 import { LESSONS, findLesson } from "@/lessons";
+import { LESSON_IDS } from "@/lessons/ids";
 import { GLOSSARY, GLOSSARY_BY_ID } from "@/lib/domain/glossary";
 import { LESSON_MODULES, lessonKeys } from "@/lib/lessons/types";
 import { OBJECTIVE_CHECKS } from "@/lib/sim/objectives";
@@ -69,6 +70,10 @@ describe("foundation lessons", () => {
       }
     }
     expect(new Set(LESSONS.flatMap((l) => l.quiz.map((q) => q.correct))).size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("lists every lesson ID for the static export, in course order", () => {
+    expect([...LESSON_IDS]).toEqual(LESSONS.map((l) => l.id));
   });
 
   it("links only to glossary entries, scenarios and pages that exist", () => {
