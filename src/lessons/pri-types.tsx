@@ -10,17 +10,18 @@ const ID = "pri-types";
 const M = messages({
   en: {
     s1: "The interval is chosen on purpose",
-    s1p1: "Take the records of one emitter and subtract each arrival time from the next. What you get is its **pulse repetition interval (PRI)**, pulse by pulse. With the simplest radar every interval is the same. Many radars vary it deliberately, and the way they vary it is a design decision that follows from the radar's job.",
-    s1p2: "So the PRI is not one number. It is a **pattern**, and the pattern says as much about the radar as the value does. Two radars with the same mean PRI but different patterns are different radars.",
+    s1p1: "Assume the pulses of one emitter have already been picked out of the mixed stream; the next lesson shows how. Take the records of that one emitter and subtract each arrival time from the next. What you get is its **pulse repetition interval (PRI)**, pulse by pulse. With the simplest radar every interval is the same. Many radars vary it deliberately, and the way they vary it is a design decision that follows from the radar's job.",
+    s1p2: "So the PRI is not one number. It is a **pattern**, and the pattern says as much about the radar as the value does. Two radars with the same mean PRI but different patterns are different radars. A pattern is a fingerprint: it is set by the radar's design, so it is one of the best clues for naming a radar.",
     s2: "Four common patterns",
+    s2p0: "Two ideas explain why a radar varies its interval. First, a moving target shifts the echo's frequency slightly: the **Doppler shift**, which is how a radar measures speed. Many radars hide ground clutter by throwing away echoes that do not seem to move. A target whose Doppler shift happens to equal a multiple of the pulse rate also looks as if it stands still, and is thrown away with the clutter: it flies at a **blind speed**. Second, you met **range ambiguity** in the pulse lesson: with a short interval, a distant echo arrives after the next pulse and shows at a wrong, closer range.",
     fFixed: "Fixed",
     fFixedD: "Every interval is the same. Simple search and navigation radars tend to work this way.",
     fStagger: "Stagger",
-    fStaggerD: "A short list of different intervals **repeated in the same order**. It moves the radar's blind speeds apart and helps with range ambiguity.",
+    fStaggerD: "A short list of different intervals **repeated in the same order**. Each interval has its own blind speeds, so by taking turns the radar makes sure no target is blind at all of them.",
     fJitter: "Jitter",
     fJitterD: "Each interval is varied **at random** around a mean, typically by a few percent. It makes the next pulse hard to predict, which hinders some jamming techniques.",
     fDwell: "Dwell and switch",
-    fDwellD: "One interval is held for a **burst of pulses**, then the radar switches to another. Typical of pulse-Doppler radars, which compare bursts to resolve range and velocity ambiguity.",
+    fDwellD: "One interval is held for a **burst of pulses**, then the radar switches to another. Typical of pulse-Doppler radars. A distant echo lands at a different wrong range with each interval, and the true range is the one the bursts agree on.",
     s3: "How it looks in the data",
     s3p1: "Two plots answer the question. Plot the interval against the pulse number and you see the **order**: a flat line, repeating steps, a noisy band or plateaus. Count how often each interval occurs and you get the **histogram**: one spike, a few spikes or a hump.",
     s3p2: "Neither plot is enough alone. Stagger and dwell-and-switch can give the same histogram, and only the order tells them apart.",
@@ -76,17 +77,18 @@ const M = messages({
   },
   tr: {
     s1: "Aralık bilerek seçilir",
-    s1p1: "Tek bir yayıcının kayıtlarını alıp her varış zamanını bir sonrakinden çıkarın. Elde ettiğiniz şey, o yayıcının darbeden darbeye **darbe tekrarlama aralığıdır (PRI)**. En basit radarda bütün aralıklar aynıdır. Birçok radar ise aralığı bilerek değiştirir; nasıl değiştireceği, radarın görevinden doğan bir tasarım kararıdır.",
-    s1p2: "Dolayısıyla PRI tek bir sayı değildir, bir **desendir**. Desen de radar hakkında en az değerin kendisi kadar bilgi verir. Ortalama PRI'ı aynı, deseni farklı iki radar, iki ayrı radardır.",
+    s1p1: "Tek bir yayıcının darbelerinin karışık akıştan önceden ayıklandığını varsayın; bunun nasıl yapıldığını bir sonraki ders gösterir. O yayıcının kayıtlarını alıp her varış zamanını bir sonrakinden çıkarın. Elde ettiğiniz şey, o yayıcının darbeden darbeye **darbe tekrarlama aralığıdır (PRI)**. En basit radarda bütün aralıklar aynıdır. Birçok radar ise aralığı bilerek değiştirir; nasıl değiştireceği, radarın görevinden doğan bir tasarım kararıdır.",
+    s1p2: "Dolayısıyla PRI tek bir sayı değildir, bir **desendir**. Desen de radar hakkında en az değerin kendisi kadar bilgi verir. Ortalama PRI'ı aynı, deseni farklı iki radar, iki ayrı radardır. Desen bir parmak izidir: radarın tasarımıyla belirlenir, bu yüzden radarı adlandırmada en iyi ipuçlarından biridir.",
     s2: "Sık görülen dört desen",
+    s2p0: "Radarın aralığı neden değiştirdiğini iki kavram açıklar. Birincisi: hareket eden hedef, yankının frekansını biraz kaydırır. Buna **Doppler kayması** denir; radar hızı bununla ölçer. Birçok radar yer kargaşasını, hareket etmiyor görünen yankıları atarak gizler. Doppler kayması darbe tekrarlama frekansının bir katına denk gelen hedef de duruyormuş gibi görünür ve kargaşayla birlikte atılır: bu hedef bir **kör hızda** uçmaktadır. İkincisi, darbe dersinde gördüğünüz **menzil belirsizliğidir**: aralık kısaysa uzaktaki yankı bir sonraki darbeden sonra gelir ve yanlış, daha yakın bir menzilde görünür.",
     fFixed: "Sabit",
     fFixedD: "Bütün aralıklar aynıdır. Basit arama ve seyir radarları genellikle böyle çalışır.",
     fStagger: "Kademeli (stagger)",
-    fStaggerD: "Birbirinden farklı birkaç aralık **hep aynı sırayla tekrarlanır**. Radarın kör hızlarını birbirinden uzaklaştırır, menzil belirsizliğini gidermeye yardım eder.",
+    fStaggerD: "Birbirinden farklı birkaç aralık **hep aynı sırayla tekrarlanır**. Her aralığın kör hızları farklıdır; radar aralıkları sırayla kullanarak hiçbir hedefin hepsinde birden kör kalmamasını sağlar.",
     fJitter: "Titreşimli (jitter)",
     fJitterD: "Her aralık bir ortalamanın çevresinde, çoğunlukla yüzde birkaç oranında **rastgele** değişir. Bir sonraki darbenin zamanı öngörülemez hale gelir; bu da bazı karıştırma tekniklerini zorlaştırır.",
     fDwell: "Bekleme-anahtarlamalı",
-    fDwellD: "Radar bir aralığı **bir darbe grubu boyunca** korur, sonra başka bir aralığa geçer. Darbe-Doppler radarlarında yaygındır; radar, menzil ve hız belirsizliğini grupları karşılaştırarak çözer.",
+    fDwellD: "Radar bir aralığı **bir darbe grubu boyunca** korur, sonra başka bir aralığa geçer. Darbe-Doppler radarlarında yaygındır. Uzaktaki bir yankı her aralıkta farklı bir yanlış menzile düşer; gerçek menzil, grupların üzerinde birleştiği menzildir.",
     s3: "Veride nasıl görünür",
     s3p1: "Soruyu iki grafik yanıtlar. Aralığı darbe numarasına karşı çizdiğinizde **sırayı** görürsünüz: düz bir çizgi, tekrarlanan basamaklar, gürültülü bir bant ya da düzlükler. Her aralığın kaç kez geçtiğini saydığınızda **histogram** ortaya çıkar: tek bir çubuk, birkaç çubuk ya da bir tümsek.",
     s3p2: "İki grafikten hiçbiri tek başına yetmez. Kademeli ve bekleme-anahtarlamalı desenler aynı histogramı verebilir; ikisini yalnızca sıra ayırır.",
@@ -252,6 +254,7 @@ function Body() {
         <P>{m.s1p2}</P>
       </Section>
       <Section title={m.s2}>
+        <P>{m.s2p0}</P>
         <Defs
           items={[
             { term: m.fFixed, desc: m.fFixedD },

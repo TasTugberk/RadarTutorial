@@ -11,15 +11,16 @@ const M = messages({
     s1: "The radar wants two things at once",
     s1p1: "A plain pulse is a single frequency switched on for a moment and off again. The previous lesson showed its dilemma: a **long** pulse carries the energy needed to see far, but only a **short** pulse separates targets that are close together in range. With a plain pulse the designer has to choose.",
     s1p2: "The way out is to mark the inside of a long pulse so that every part of it is different from every other part. The receiver knows the marking and uses it to squeeze the long echo into a short, sharp one. This is **pulse compression**, and the marking is called **modulation on pulse**.",
+    s1p3: "Why does marking help? Think of a long pulse as a long stretch of road. If the whole road is painted one colour, two echoes that overlap look like a single long smear: you cannot say where either one begins. If the road is painted in a changing sequence of colours, then even where two echoes overlap, each carries its own colour at each moment. The receiver lines up the known sequence against what came back and finds exactly where each echo starts. That lining-up is the compression.",
     s2: "Two common ways to mark a pulse",
     dLfm: "Linear frequency modulation (LFM)",
     dLfmD: "The frequency slides steadily from one value to another during the pulse. Also called a **chirp**. The wider the slide, the finer the range resolution.",
     dPhase: "Phase coding",
     dPhaseD: "The frequency stays put, but the wave is flipped upside down at chosen moments, following a code such as the 13-element Barker code. The shorter each element, the finer the resolution.",
-    s2p1: "In both cases what decides the resolution is no longer the length of the pulse but its **bandwidth**: how much spectrum the marking makes the pulse occupy. A pulse 50 µs long with 10 MHz of sweep resolves targets as if it were only 0.1 µs long, 500 times shorter.",
+    s2p1: "A plain pulse sits on one frequency. A chirp slides, say, from 9395 to 9405 MHz, so it covers a 10 MHz stretch of the radio spectrum. That stretch is the pulse's **bandwidth**. The wider the stretch, the more finely the pulse is marked in time, so in both cases what decides the resolution is no longer the length of the pulse but its bandwidth. A pulse 50 µs long with 10 MHz of sweep resolves targets as if it were only 0.1 µs long, 500 times shorter.",
     s3: "What the listener sees",
-    s3p1: "For an ES receiver such a pulse looks different from a plain one. Its measured frequency is not a point but a span, and the record of the pulse usually carries a flag or a type for the modulation found inside it. That is a strong clue for identification: the kind of modulation and its bandwidth are chosen at design time and change far less often than the PRI.",
-    s3p2: "It also makes the radar harder to hear. The same energy is spread over a longer time and a wider band, so the peak power can be lower and the pulse stands out less from the noise in a wideband receiver. Radars built around this idea are called low probability of intercept (LPI) radars.",
+    s3p1: "For an ES receiver such a pulse looks different from a plain one. Its measured frequency is not a point but a span, and the record of the pulse usually carries a flag or a type for the modulation found inside it. So instead of one RF value we may get a range, or one value plus a \"chirp\" flag. That is a strong clue for identification: the kind of modulation and its bandwidth are chosen at design time and change far less often than the PRI.",
+    s3p2: "It also makes the radar harder to hear. The same energy is spread over a longer time and a wider band, so the peak power can be lower and the pulse stands out less from the noise in a wideband receiver. Radars built around this idea are called low probability of intercept (LPI) radars: a receiver tuned to listen for strong, narrow pulses can easily miss them, and a radar that is not heard is not warned against.",
     tryTitle: "inside the pulse",
     tryIntro: "The top drawing shows the wave inside one pulse, with the carrier slowed down many thousand times so that the pattern is visible. The middle strip shows what changes during the pulse. The bottom strip shows the echo of one target in range, before and after compression.",
     figure: "The waveform inside one pulse, its frequency or phase against time, and the echo in range before and after pulse compression",
@@ -72,15 +73,16 @@ const M = messages({
     s1: "Radar iki şeyi birden ister",
     s1p1: "Düz darbe, kısa bir süre açılıp kapanan tek bir frekanstır. Önceki derste ikilemini gördünüz: uzağı görmek için gereken enerjiyi **uzun** darbe taşır, menzilde birbirine yakın hedefleri ise ancak **kısa** darbe ayırır. Düz darbede tasarımcı ikisinden birini seçmek zorundadır.",
     s1p2: "Çıkış yolu, uzun darbenin içini işaretlemektir; öyle ki darbenin her parçası öteki parçalardan farklı olsun. Alıcı bu işareti bilir ve uzun yankıyı kısa, keskin bir yankıya sıkıştırmak için kullanır. Bu işleme **darbe sıkıştırma**, işaretin kendisine **darbe içi modülasyon** denir.",
+    s1p3: "İşaretlemek neden işe yarar? Uzun darbeyi uzun bir yol gibi düşünün. Yolun tamamı tek renge boyanmışsa, üst üste binen iki yankı tek bir uzun leke gibi görünür: hangisinin nerede başladığını söyleyemezsiniz. Yol sırayla değişen renklere boyanmışsa, iki yankı üst üste binse bile her biri her anda kendi rengini taşır. Alıcı bildiği renk dizisini geri gelenle hizalar ve her yankının tam olarak nerede başladığını bulur. Sıkıştırma bu hizalamadır.",
     s2: "Darbeyi işaretlemenin iki yaygın yolu",
     dLfm: "Doğrusal frekans modülasyonu (LFM)",
     dLfmD: "Frekans darbe boyunca bir değerden ötekine düzgün biçimde kayar. İngilizce kaynaklarda **chirp** adıyla da geçer. Kayma ne kadar genişse menzil çözünürlüğü o kadar incedir.",
     dPhase: "Faz kodlama",
     dPhaseD: "Frekans yerinde kalır, ama dalga belirli anlarda ters çevrilir. Bu anları bir kod belirler; 13 elemanlı Barker kodu bunun bilinen örneğidir. Her eleman ne kadar kısaysa çözünürlük o kadar incedir.",
-    s2p1: "İki yöntemde de çözünürlüğü artık darbenin uzunluğu değil **bant genişliği** belirler, yani işaretlemenin darbeye spektrumda kaplattığı yer. 10 MHz'lik kayma taşıyan 50 µs'lik darbe, hedefleri sanki yalnızca 0,1 µs uzunluğundaymış gibi ayırır: 500 kat daha kısa bir darbe gibi.",
+    s2p1: "Düz darbe tek bir frekansta durur. Kıvrık darbe (chirp) ise örneğin 9395 MHz'ten 9405 MHz'e kayar; radyo spektrumunda 10 MHz'lik bir aralığı kaplar. Bu aralık darbenin **bant genişliğidir**. Aralık ne kadar genişse darbe zamanda o kadar ince işaretlenir; bu yüzden iki yöntemde de çözünürlüğü artık darbenin uzunluğu değil bant genişliği belirler. 10 MHz'lik kayma taşıyan 50 µs'lik darbe, hedefleri sanki yalnızca 0,1 µs uzunluğundaymış gibi ayırır: 500 kat daha kısa bir darbe gibi.",
     s3: "Dinleyen ne görür",
-    s3p1: "ED alıcısı için böyle bir darbe düz darbeden farklı görünür. Ölçülen frekans tek bir nokta değil bir aralıktır; darbenin kaydında da çoğunlukla içinde bulunan modülasyonu belirten bir bayrak ya da tür alanı yer alır. Tanımlama için güçlü bir ipucudur: modülasyonun türü ve bant genişliği tasarım aşamasında seçilir, PRI'a göre çok daha seyrek değişir.",
-    s3p2: "Darbe içi modülasyon radarı duymayı da zorlaştırır. Aynı enerji daha uzun bir süreye ve daha geniş bir banda yayıldığından tepe güç düşük tutulabilir; darbe, geniş bantlı bir alıcının gürültüsü içinde daha az belirgin kalır. Bu düşünce üzerine kurulan radarlara düşük yakalanma olasılıklı (LPI) radar denir.",
+    s3p1: "ED alıcısı için böyle bir darbe düz darbeden farklı görünür. Ölçülen frekans tek bir nokta değil bir aralıktır; darbenin kaydında da çoğunlukla içinde bulunan modülasyonu belirten bir bayrak ya da tür alanı yer alır. Yani tek bir RF değeri yerine bir aralık ya da bir değerle birlikte \"chirp\" bayrağı gelebilir. Tanımlama için güçlü bir ipucudur: modülasyonun türü ve bant genişliği tasarım aşamasında seçilir, PRI'a göre çok daha seyrek değişir.",
+    s3p2: "Darbe içi modülasyon radarı duymayı da zorlaştırır. Aynı enerji daha uzun bir süreye ve daha geniş bir banda yayıldığından tepe güç düşük tutulabilir; darbe, geniş bantlı bir alıcının gürültüsü içinde daha az belirgin kalır. Bu düşünce üzerine kurulan radarlara düşük yakalanma olasılıklı (LPI) radar denir: güçlü ve dar darbeleri dinlemeye ayarlı bir alıcı onları kolayca kaçırabilir; duyulmayan radara karşı da ikaz verilmez.",
     tryTitle: "darbenin içi",
     tryIntro: "Üstteki çizim tek bir darbenin içindeki dalgayı gösterir; desen görülebilsin diye taşıyıcı binlerce kat yavaşlatılmıştır. Ortadaki şerit darbe boyunca neyin değiştiğini gösterir. Alttaki şeritte tek bir hedefin menzildeki yankısı, sıkıştırmadan önce ve sonra yer alır.",
     figure: "Tek bir darbenin içindeki dalga biçimi, zaman boyunca frekansı ya da fazı ve darbe sıkıştırmadan önce ve sonra menzildeki yankı",
@@ -174,6 +176,7 @@ function Body() {
       <Section title={m.s1}>
         <P>{m.s1p1}</P>
         <P>{m.s1p2}</P>
+        <P>{m.s1p3}</P>
       </Section>
 
       <Section title={m.s2}>

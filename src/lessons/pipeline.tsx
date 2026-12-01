@@ -13,6 +13,8 @@ const M = messages({
   en: {
     s1: "The same chain, through a developer's eyes",
     s1p1: "Everything you have seen up to this lesson is a stage of one data pipeline: the signal at the antenna is sampled, pulses are measured and become PDW records, the records are sorted into emitters, the emitters are tracked, identified, located and shown to the operator. Each stage takes the output of the one before as its input.",
+    s1p1b: "Two words you have met before need a definition here. A **track** is the receiver's running record of one emitter: the parameters measured so far, its bearing history, its mode and its identity. It is updated every time a new pulse from that emitter arrives, so one emitter becomes one track on the screen. **Fusion** means combining the bearings or tracks of several platforms into one picture.",
+    s1p1c: "Follow one burst through the chain. Forty pulses on 9.4 GHz reach the antenna. The receiver measures them and writes forty PDW records. The sorter puts them into one group. The tracker finds a 1 ms PRI and a steady bearing and updates that emitter's track. The library says \"tracking radar B\", the mode says it is tracking, and the display shows its symbol with a high threat level.",
     s1p2: "Along the pipeline two things change in opposite directions. **Data volume** falls by orders of magnitude: from a billion samples per second to hundreds of thousands of PDWs, and from there to a few track updates per second. **Meaning** rises: a sample says nothing by itself, while a single line at the end says \"there is a tracking radar of this type on this bearing\".",
     s2: "Every stage has a budget",
     s2p1: "Each stage has a unit of data, a rate and a latency budget. The early stages sit close to the hardware: the rate is very high, the work is simple and takes a fixed time, and records are packed binary. In the late stages there is little data, but the decisions are complex and need memory of the past.",
@@ -47,7 +49,7 @@ const M = messages({
       "Pulse measurement",
       "Deinterleaving",
       "Tracking and parameter extraction",
-      "Identification",
+      "Identification and threat assessment",
       "Location and fusion",
       "Display and recording",
     ],
@@ -79,11 +81,11 @@ const M = messages({
       "Identified, located emitter tracks",
     ],
     stOutput: [
-      "Digital samples (I/Q)",
+      "Digital samples (I/Q: two numbers per instant that together give the wave's strength and phase)",
       "One fixed-size binary PDW record per pulse",
       "Pulse groups: emitter candidates",
       "Emitter tracks with PRI, scan and bearing history",
-      "A list of candidates, each with a confidence",
+      "A list of candidates, each with a confidence, plus the scan, the mode and the threat level worked out from the track",
       "A position with an error ellipse",
       "The operator display, threat warnings and a recording for later analysis",
     ],
@@ -139,6 +141,8 @@ const M = messages({
   tr: {
     s1: "Aynı zincir, yazılımcı gözüyle",
     s1p1: "Bu derse kadar gördüğünüz her şey tek bir veri hattının aşamalarıdır: antene ulaşan sinyal örneklenir, darbeler ölçülüp DTK kaydına dönüşür, kayıtlar yayıcılara ayrılır, yayıcılar izlenir, tanımlanır, konumlandırılır ve operatöre gösterilir. Her aşama bir öncekinin çıktısını girdi olarak alır.",
+    s1p1b: "Daha önce karşılaştığınız iki kavramı burada tanımlamak gerekir. **İz**, alıcının tek bir yayıcı için tuttuğu güncel kayıttır: o ana kadar ölçülen parametreler, kerteriz geçmişi, mod ve kimlik. O yayıcıdan her yeni darbe geldiğinde güncellenir; böylece bir yayıcı ekranda bir iz olarak görünür. **Füzyon** ise birden çok platformun kerterizlerini ya da izlerini tek bir resimde birleştirmektir.",
+    s1p1c: "Zincirin içinden tek bir darbe katarını izleyin. 9,4 GHz'te kırk darbe antene ulaşır. Alıcı bunları ölçer ve kırk DTK kaydı yazar. Ayrıştırıcı hepsini tek bir gruba koyar. İz takipçisi 1 ms'lik PRI ve sabit bir kerteriz bulur, o yayıcının izini günceller. Kütüphane \"B takip radarı\" der, mod bilgisi radarın takipte olduğunu gösterir ve ekranda yüksek tehdit seviyesiyle sembolü belirir.",
     s1p2: "Hat boyunca iki şey ters yönde değişir. **Veri hacmi** kat kat düşer: saniyede bir milyar örnekten yüz binlerce DTK'ya, oradan saniyede birkaç iz güncellemesine iner. **Anlam** ise yükselir: tek bir örnek hiçbir şey söylemez, hattın sonundaki tek satır ise \"şu kerterizde, şu türde bir takip radarı var\" der.",
     s2: "Her aşamanın bir bütçesi var",
     s2p1: "Her aşamanın bir veri birimi, bir hızı ve bir gecikme bütçesi vardır. Baştaki aşamalar donanıma yakındır: veri hızı çok yüksektir, işlem basittir ve sabit süre alır, kayıtlar paketlenmiş ikili yapıdadır. Sondaki aşamalarda veri azdır, ama kararlar karmaşıktır ve geçmişi hatırlamak gerekir.",
@@ -173,7 +177,7 @@ const M = messages({
       "Darbe ölçümü",
       "Ayrıştırma",
       "İzleme ve parametre çıkarma",
-      "Tanımlama",
+      "Tanımlama ve tehdit değerlendirmesi",
       "Konumlandırma ve füzyon",
       "Gösterim ve kayıt",
     ],
@@ -205,11 +209,11 @@ const M = messages({
       "Tanımlanmış ve konumlandırılmış yayıcı izleri",
     ],
     stOutput: [
-      "Sayısal örnekler (I/Q)",
+      "Sayısal örnekler (I/Q: her an için dalganın şiddetini ve fazını birlikte veren iki sayı)",
       "Her darbe için sabit boyutlu, ikili bir DTK kaydı",
       "Darbe grupları: yayıcı adayları",
       "Yayıcı izleri: PRI, tarama ve kerteriz geçmişi",
-      "Her biri güven değeri taşıyan aday listesi",
+      "Her biri güven değeri taşıyan aday listesi; ayrıca izden çıkarılan tarama, mod ve tehdit seviyesi",
       "Konum ve hata elipsi",
       "Operatör ekranı, tehdit ikazı ve sonradan analiz için kayıt",
     ],
@@ -346,6 +350,8 @@ function Body() {
     <>
       <Section title={m.s1}>
         <P>{m.s1p1}</P>
+        <P>{m.s1p1b}</P>
+        <P>{m.s1p1c}</P>
         <P>{m.s1p2}</P>
       </Section>
 

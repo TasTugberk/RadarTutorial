@@ -9,23 +9,25 @@ const ID = "jamming";
 const M = messages({
   en: {
     s1: "Burying the echo in noise",
+    s1p0: "So far we have listened. Electronic warfare has another half: **electronic attack (EA)**, which interferes with a radar so that it cannot do its job. This lesson and the next show two ways to do it. Both depend on the listening you have learned: a jammer can only aim at a radar whose frequency, PRI and mode it has heard first.",
     s1p1: "A radar tries to pick a very weak echo out of its own receiver noise. **Noise jamming** is electronic attack (EA) in its plainest form: the jammer radiates noise on the radar's frequency, the noise level in the receiver rises, and the echo ends up underneath it. The radar is not damaged; it simply cannot see.",
     s1p2: "One number decides the outcome: the **jamming-to-signal ratio (J/S)**, the jamming power reaching the receiver compared with the echo power. Above 0 dB the jamming is stronger than the echo and the target is hidden; below it the echo is ahead. In a real radar the limit is not exactly 0 dB, but the logic is the same.",
     s2: "Distance decides the contest",
     s2p1: "Recall the decibel lesson: a signal that travels one way drops 6 dB when the distance doubles, and an echo that goes out and back drops 12 dB. The jammer's signal reaches the radar one way, while the echo covers the path twice. So far away the jammer wins easily: a few watts of jamming can cover the echo of a radar that transmits hundreds of kilowatts.",
     s2p2: "As the target closes in, both grow, but the echo grows twice as fast. At some range the echo overtakes the jamming and the radar sees the target again. That range is the **burn-through range**. A jammed target does not stay hidden for ever; the question is how late the radar sees it.",
+    s2p3: "This also explains a surprise you will meet in the figure. Each time the target halves its range, the echo gains 12 dB but the jamming only 6 dB, so the echo catches up by 6 dB per halving. If the jammer adds 10 dB, the target has to come in until the echo has caught up those extra 10 dB. That takes a range only about **three times shorter** (the square root of 10), not ten times.",
     s3: "Where the jammer is and what it radiates",
     dSpj: "Self-protection jammer",
     dSpjD: "The jammer is on the target itself. The radar is looking at the target, so the jamming enters through the **main beam** and little power is enough. It grows as the target closes in.",
     dSoj: "Stand-off jammer",
-    dSojD: "A separate platform screens others from outside the threat's reach. When the radar is not looking at it, the jamming enters through the **side lobes**, so far more power is needed. Its level does not depend on the target's range.",
+    dSojD: "A separate platform screens others from outside the threat's reach. When the radar is not looking at it, the jamming enters through the **side lobes**, so far more power is needed. Recall the scan lesson: side lobes are 20 to 40 dB weaker than the main beam, so the jammer must make up that whole gap. Its level does not depend on the target's range.",
     dSpot: "Spot jamming",
     dSpotD: "All the power is put into the radar's narrow band. Effective, but the jammer must know the radar's frequency.",
     dBarrage: "Barrage jamming",
     dBarrageD: "The power is spread over a wide band, so only a small share falls in the radar's band. A frequency-agile radar forces the jammer into this.",
     s3p1: "On the radar side this shows as a **jamming strobe** along the jammer's bearing on the display, a rising noise floor and missing detections. The jammer also gives itself away: it is a strong, continuous transmission, so ES receivers and the radar itself can measure its bearing easily. They cannot measure its range.",
     tryTitle: "the contest between echo and jamming",
-    tryIntro: "The plot shows the power arriving at the radar receiver against the target's range. Both axes are logarithmic, so the curves look like straight lines and the echo's slope is twice that of the jamming. The numbers are illustrative. In the figure the target counts as visible when the echo exceeds jamming and receiver noise together.",
+    tryIntro: "The plot shows the power arriving at the radar receiver against the target's range. Both axes are logarithmic, so the curves look like straight lines and the echo's slope is twice that of the jamming. The numbers are illustrative. In the figure the target counts as visible when the echo exceeds jamming and receiver noise together. Two names on the sliders: **ERP** (effective radiated power) is the jammer's power including the boost from its antenna, counted only inside the radar's frequency band. **RCS** (radar cross section) is how large the target looks to a radar: a bigger value returns a stronger echo.",
     sketch: "Sketch of the geometry: radar on the left, target at its range, jammer either on the target or standing off",
     figure: "Power at the radar receiver against target range: echo line, jamming line, receiver noise and the burn-through range",
     radar: "radar",
@@ -82,23 +84,25 @@ const M = messages({
   },
   tr: {
     s1: "Yankıyı gürültüye gömmek",
+    s1p0: "Buraya kadar hep dinleyen taraftaydık. Elektronik harbin öbür yarısı **elektronik taarruzdur (ET)**: radarın işini yapamaması için ona müdahale etmek. Bu ders ve sonraki ders bunun iki yolunu gösterir. İkisi de öğrendiğiniz dinlemeye dayanır: karıştırıcı ancak frekansını, PRI'ını ve modunu önceden duyduğu radarı hedef alabilir.",
     s1p1: "Radar, hedeften dönen çok zayıf bir yankıyı kendi alıcı gürültüsünün içinden seçmeye çalışır. **Gürültü karıştırması**, elektronik taarruzun (ET) en yalın biçimidir: karıştırıcı radarın frekansında gürültü yayar, alıcıdaki gürültü seviyesi yükselir ve yankı bunun altında kalır. Radar bozulmaz, yalnızca göremez olur.",
     s1p2: "Sonucu tek bir sayı belirler: **karıştırma/sinyal oranı (J/S)**, yani alıcıya ulaşan karıştırma gücünün yankı gücüne oranı. J/S 0 dB'nin üzerindeyse karıştırma yankıdan güçlüdür ve hedef gizlenir; altındaysa yankı öndedir. Gerçek radarlarda sınır tam 0 dB değildir, ama mantık aynıdır.",
     s2: "Yarışı uzaklık belirler",
     s2p1: "Desibel dersinden hatırlayın: tek yön giden sinyal, uzaklık iki katına çıktığında 6 dB düşer; gidip dönen yankı ise 12 dB düşer. Karıştırıcının sinyali radara tek yönde ulaşır, yankı aynı yolu iki kez aşar. Bu yüzden uzakta karıştırıcı kolayca kazanır: birkaç watt'lık karıştırma, yüzlerce kilowatt güçle yayın yapan radarın yankısını örtebilir.",
     s2p2: "Hedef yaklaştıkça ikisi de güçlenir, ama yankı iki kat hızlı büyür. Belli bir menzilde yankı karıştırmayı geçer ve radar hedefi yeniden görür. Bu menzile **burn-through menzili** denir. Karıştırılan hedef sonsuza dek gizli kalmaz; asıl soru radarın onu ne kadar geç göreceğidir.",
+    s2p3: "Şekilde karşılaşacağınız şaşırtıcı sonucun nedeni de budur. Hedef menzilini her yarıya indirdiğinde yankı 12 dB, karıştırma ise yalnızca 6 dB kazanır; yani yankı her yarılanmada 6 dB açık kapatır. Karıştırıcı gücüne 10 dB eklerse, hedefin yankı bu 10 dB'yi de kapatana kadar yaklaşması gerekir. Bunun için menzilin on kat değil, yalnızca **yaklaşık üç kat** (10'un karekökü) kısalması yeter.",
     s3: "Karıştırıcı nerede durur, ne yayar",
     dSpj: "Öz koruma karıştırıcısı",
     dSpjD: "Karıştırıcı hedefin kendi üzerindedir. Radar hedefe baktığı için karıştırma **ana hüzmeden** girer, az güç yeter. Hedef yaklaştıkça karıştırma da güçlenir.",
     dSoj: "Uzak mesafe karıştırıcısı",
-    dSojD: "Ayrı bir platform, tehdidin erişemeyeceği uzaklıktan başkalarını perdeler. Radar ona bakmadığı sırada karıştırma **yan loblardan** girer; bu yüzden çok daha fazla güç gerekir. Seviyesi hedefin menziline bağlı değildir.",
+    dSojD: "Ayrı bir platform, tehdidin erişemeyeceği uzaklıktan başkalarını perdeler. Radar ona bakmadığı sırada karıştırma **yan loblardan** girer; bu yüzden çok daha fazla güç gerekir. Tarama dersini hatırlayın: yan loblar ana hüzmeden 20 ila 40 dB zayıftır, karıştırıcının bu farkın tamamını güçle kapatması gerekir. Seviyesi hedefin menziline bağlı değildir.",
     dSpot: "Nokta karıştırması",
     dSpotD: "Bütün güç radarın dar bandına toplanır. Etkilidir, ama radarın frekansını bilmek gerekir.",
     dBarrage: "Baraj karıştırması",
     dBarrageD: "Güç geniş bir banda yayılır; radarın bandına bunun küçük bir payı düşer. Frekans çevik radar karıştırıcıyı buna zorlar.",
     s3p1: "Radar tarafında görünen şudur: ekranda karıştırıcının kerterizi boyunca uzanan bir **karıştırma strobu**, yükselen gürültü tabanı ve eksilen tespitler. Karıştırıcı kendini de ele verir: güçlü ve sürekli bir yayın olduğundan hem ED alıcıları hem radarın kendisi kerterizini kolayca ölçer. Menzilini ise ölçemez.",
     tryTitle: "yankı ile karıştırmanın yarışı",
-    tryIntro: "Grafik, radar alıcısına ulaşan gücü hedefin menziline göre gösterir. İki eksen de logaritmiktir; bu yüzden eğriler doğru gibi görünür ve yankının eğimi karıştırmanınkinin iki katıdır. Rakamlar temsilidir. Şekilde yankı, karıştırma ile alıcı gürültüsünün toplamını geçtiğinde hedef görünür sayılır.",
+    tryIntro: "Grafik, radar alıcısına ulaşan gücü hedefin menziline göre gösterir. İki eksen de logaritmiktir; bu yüzden eğriler doğru gibi görünür ve yankının eğimi karıştırmanınkinin iki katıdır. Rakamlar temsilidir. Şekilde yankı, karıştırma ile alıcı gürültüsünün toplamını geçtiğinde hedef görünür sayılır. Kaydırıcılardaki iki kısaltma: **ERP** (etkin yayılan güç), karıştırıcının anteninin kazancı da katılmış gücüdür ve yalnızca radarın frekans bandına düşen kısmı sayılır. **RKA** (radar kesit alanı), hedefin radara ne kadar büyük göründüğüdür: değer büyüdükçe yankı güçlenir.",
     sketch: "Geometri çizimi: solda radar, menzilinde hedef, karıştırıcı ya hedefin üzerinde ya da uzakta",
     figure: "Hedef menziline göre radar alıcısındaki güç: yankı doğrusu, karıştırma doğrusu, alıcı gürültüsü ve burn-through menzili",
     radar: "radar",
@@ -243,6 +247,7 @@ function Body() {
   return (
     <>
       <Section title={m.s1}>
+        <P>{m.s1p0}</P>
         <P>{m.s1p1}</P>
         <P>{m.s1p2}</P>
       </Section>
@@ -250,6 +255,7 @@ function Body() {
       <Section title={m.s2}>
         <P>{m.s2p1}</P>
         <P>{m.s2p2}</P>
+        <P>{m.s2p3}</P>
       </Section>
 
       <Section title={m.s3}>

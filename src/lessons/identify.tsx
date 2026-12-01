@@ -11,8 +11,8 @@ const ID = "identify";
 const M = messages({
   en: {
     s1: "From a set of numbers to a name",
-    s1p1: "After sorting, each emitter is a short list of measured parameters: the frequency range it uses, its PRI value and pattern, its pulse width, its scan. None of these says what the emitter is. **Identification** answers that by comparing the list with a **library** of known emitter types.",
-    s1p2: "The library does not hold single values. A radar type can work anywhere in a band and may have several PRIs, so each type is stored as **ranges** for each parameter. A measurement matches a type if it falls inside the ranges, with some allowance for measurement error. The result is not one truth but a ranked list of candidates, each with a score.",
+    s1p1: "After sorting, each emitter is a short list of measured parameters: the frequency range it uses, its PRI value and pattern, its pulse width, its scan. None of these says what the emitter is. **Identification** answers that by comparing the list with a **library** of known emitter types. A name matters because it tells us what the radar can do and how dangerous it is, which is the topic of the next lesson.",
+    s1p2: "The library does not hold single values. A radar type can work anywhere in a band and may have several PRIs, so each type is stored as **ranges** for each parameter. A measurement matches a type if it falls inside the ranges, with some allowance for measurement error. The result is not one truth but a ranked list of candidates, each with a score. In this lesson a score is simply how many of the compared parameters (frequency, PRI, pulse width) fall inside a type's ranges. Real systems weigh them, but the idea is the same.",
     s2: "Three outcomes",
     dMatch: "Match",
     dMatchD: "One type fits all the parameters compared. The emitter is reported under that type's name.",
@@ -49,7 +49,7 @@ const M = messages({
     repUnknown: "Unknown emitter (recorded)",
     or: " or ",
     t1: "Move the measurement to where the boxes of **C and E overlap** (about 9.4 GHz, 1200 µs). Two types now fit equally well and the status becomes ambiguous: frequency and PRI alone cannot decide.",
-    t2: "Stay in the overlap, switch on the pulse width comparison and move the pulse width between 0.2 and 1 µs. Only one candidate is left, and **the extra parameter decides which**.",
+    t2: "Stay in the overlap, switch on the pulse width comparison. Try a pulse width of 0.3 µs, then 0.8 µs. Each time only one candidate is left, and **the extra parameter decides which**.",
     t3: "Move the measurement to where neither the frequency nor the PRI fits any type, for example 7 GHz and 550 µs. Every score in the list is zero and the status is **unknown**; the emitter is still reported and its parameters are kept.",
     where: [
       "**Radar warning receivers** carry a small library of the threats expected in the area and must name a radar within a second or so of first hearing it.",
@@ -70,8 +70,8 @@ const M = messages({
   },
   tr: {
     s1: "Bir dizi sayıdan bir ada",
-    s1p1: "Ayrıştırmadan sonra her yayıcı, ölçülmüş parametrelerden oluşan kısa bir listedir: kullandığı frekans aralığı, PRI değeri ve deseni, darbe genişliği, taraması. Bunların hiçbiri yayıcının ne olduğunu söylemez. Bu soruyu **tanımlama** yanıtlar: liste, bilinen yayıcı türlerini içeren bir **kütüphane** ile karşılaştırılır.",
-    s1p2: "Kütüphanede tek tek değerler durmaz. Bir radar türü bandın herhangi bir yerinde çalışabilir, birden fazla PRI kullanabilir; bu yüzden her tür, her parametre için bir **aralık** olarak saklanır. Ölçüm, ölçüm hatası için bırakılan küçük bir payla birlikte bu aralıkların içine düşüyorsa türle eşleşir. Sonuç tek bir gerçek değil, her biri puanlanmış adayların sıralı listesidir.",
+    s1p1: "Ayrıştırmadan sonra her yayıcı, ölçülmüş parametrelerden oluşan kısa bir listedir: kullandığı frekans aralığı, PRI değeri ve deseni, darbe genişliği, taraması. Bunların hiçbiri yayıcının ne olduğunu söylemez. Bu soruyu **tanımlama** yanıtlar: liste, bilinen yayıcı türlerini içeren bir **kütüphane** ile karşılaştırılır. Ad önemlidir, çünkü radarın neler yapabildiğini ve ne kadar tehlikeli olduğunu söyler; bu da bir sonraki dersin konusudur.",
+    s1p2: "Kütüphanede tek tek değerler durmaz. Bir radar türü bandın herhangi bir yerinde çalışabilir, birden fazla PRI kullanabilir; bu yüzden her tür, her parametre için bir **aralık** olarak saklanır. Ölçüm, ölçüm hatası için bırakılan küçük bir payla birlikte bu aralıkların içine düşüyorsa türle eşleşir. Sonuç tek bir gerçek değil, her biri puanlanmış adayların sıralı listesidir. Bu derste puan, karşılaştırılan parametrelerden (frekans, PRI, darbe genişliği) kaçının bir türün aralıklarına düştüğünü sayar. Gerçek sistemler parametreleri ağırlıklandırır, ama fikir aynıdır.",
     s2: "Üç sonuç",
     dMatch: "Eşleşme",
     dMatchD: "Karşılaştırılan bütün parametrelere tek bir tür uyar. Yayıcı o türün adıyla bildirilir.",
@@ -108,7 +108,7 @@ const M = messages({
     repUnknown: "Bilinmeyen yayıcı (kaydedildi)",
     or: " ya da ",
     t1: "Ölçümü **C ile E kutularının örtüştüğü** yere götürün (yaklaşık 9,4 GHz, 1200 µs). Artık iki tür de aynı ölçüde uyar ve durum belirsiz olur: frekans ile PRI karar vermeye yetmez.",
-    t2: "Örtüşen bölgede kalın, darbe genişliği karşılaştırmasını açın ve darbe genişliğini 0,2 ile 1 µs arasında gezdirin. Geriye tek aday kalır; **hangisinin kalacağını ek parametre belirler**.",
+    t2: "Örtüşen bölgede kalın, darbe genişliği karşılaştırmasını açın. Darbe genişliğini önce 0,3 µs, sonra 0,8 µs yapın. Her seferinde geriye tek aday kalır; **hangisinin kalacağını ek parametre belirler**.",
     t3: "Ölçümü, ne frekansın ne de PRI'nın herhangi bir türe uyduğu bir yere götürün, örneğin 7 GHz ve 550 µs. Listedeki bütün puanlar sıfırdır ve durum **bilinmeyen** olur; yayıcı yine de bildirilir, parametreleri saklanır.",
     where: [
       "**Radar ikaz alıcıları**, bölgede beklenen tehditleri içeren küçük bir kütüphane taşır ve bir radarı ilk duyduktan sonra bir saniye kadar bir sürede adlandırmak zorundadır.",

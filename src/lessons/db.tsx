@@ -16,7 +16,9 @@ const M = messages({
     dDbm: "dBm",
     dDbmD: "A **level**: power compared with 1 milliwatt. 0 dBm is 1 mW, 30 dBm is 1 W, −60 dBm is a billionth of a watt.",
     s2: "One way or there and back",
-    s2p1: "A signal spreads as it travels, so it weakens with distance. The signal that reaches an electronic support (ES) receiver, one that only listens, has made the journey **once**: each doubling of distance costs 6 dB. The radar's own echo has to travel out to the target and back, and spreads on both legs: each doubling costs **12 dB**.",
+    s2p0: "Picture a ship carrying an electronic support (ES) receiver, one that only listens. A radar is searching for that ship. Who notices whom first?",
+    s2p1: "A signal spreads as it travels, so it weakens with distance. Think of a light bulb: its light spreads over the surface of a growing sphere. Double the distance and the sphere has four times the area, so each patch gets a quarter of the light. A quarter is 6 dB less (a factor of 2 is 3 dB, so a factor of 4 is 6 dB). The signal that reaches the ES receiver has made the journey **once**: each doubling of distance costs 6 dB. The radar's own echo has to travel out to the target and back, and spreads on both legs: each doubling costs **12 dB**, because it suffers that quarter twice.",
+    s2thr: "Every receiver has a weakest level it can still pick out of its own noise: its **threshold**, or sensitivity. Below it, the signal is lost. So each side detects the other only while the signal reaching it stays above its own threshold.",
     s2p2: "The consequence is one of the foundations of EW. The listening receiver gets a far stronger signal than the radar gets back as echo, so it tends to hear the radar from much farther away than the radar can see the platform carrying it. This **range advantage** is what makes radar warning possible.",
     tryTitle: "who detects whom first",
     tryIntro: "A radar looks at a platform that carries an ES receiver. The plot shows two levels against distance: the radar's signal at the receiver and the platform's echo back at the radar. Each side detects the other while its curve is above its own threshold. The figures are illustrative; in reality the horizon also sets a limit.",
@@ -45,7 +47,7 @@ const M = messages({
     t4: "Make the receiver less sensitive (raise its threshold) until the advantage is gone and the radar sees first. The advantage is not a law of nature; it needs a receiver that is sensitive enough.",
     where: [
       "**Radar warning receivers** rely on the range advantage: the crew learns that a radar is looking at them before the radar can use what it sees.",
-      "**ELINT and ES platforms** listen from far outside the range at which the radars they observe could detect them.",
+      "**ELINT platforms** (ES done slowly and carefully, to study radars) and other **ES platforms** listen from far outside the range at which the radars they observe could detect them.",
       "**Jamming** uses the same asymmetry: the jammer's signal travels one way, the radar's echo two. The lesson on jamming builds on this.",
     ],
     inSoftware: [
@@ -63,6 +65,7 @@ const M = messages({
     f2: "one way:  received power ∝ 1 / R²     (−6 dB per doubling)",
     f3: "two way:  echo power     ∝ 1 / R⁴     (−12 dB per doubling)",
     f4: "Figure: 100 kW radar at 10 GHz, 35 dB antenna gain, 10 m² target, radar threshold −105 dBm.",
+    f5: "Antenna gain is how much an antenna's beam boosts power in the direction it points. Target area (radar cross section, RCS) is how big the target looks to a radar: a larger value gives a stronger echo.",
   },
   tr: {
     s1: "Güç neden dB ile sayılır",
@@ -73,7 +76,9 @@ const M = messages({
     dDbm: "dBm",
     dDbmD: "Bir **seviyedir**: gücün 1 miliwatt ile karşılaştırılması. 0 dBm 1 mW, 30 dBm 1 W, −60 dBm watt'ın milyarda biridir.",
     s2: "Tek yön mü, gidiş dönüş mü",
-    s2p1: "Sinyal ilerlerken yayılır, bu yüzden uzaklıkla zayıflar. Yalnızca dinleyen elektronik destek (ED) alıcısına ulaşan sinyal yolu **bir kez** kat etmiştir: uzaklık her iki katına çıktığında 6 dB kaybeder. Radarın kendi yankısı ise hedefe gidip geri dönmek zorundadır ve iki yolda da yayılır: uzaklık her iki katına çıktığında **12 dB** kaybeder.",
+    s2p0: "Üzerinde yalnızca dinleyen bir elektronik destek (ED) alıcısı taşıyan bir gemi düşünün. Bir radar da bu gemiyi arıyor. Kim kimi önce fark eder?",
+    s2p1: "Sinyal ilerlerken yayılır, bu yüzden uzaklıkla zayıflar. Bir ampul düşünün: ışığı giderek büyüyen bir kürenin yüzeyine yayılır. Uzaklık iki katına çıkınca kürenin alanı dört katına çıkar, her parçaya ışığın dörtte biri düşer. Dörtte bir, 6 dB eksik demektir (2 kat 3 dB, 4 kat 6 dB eder). ED alıcısına ulaşan sinyal yolu **bir kez** kat etmiştir: uzaklık her iki katına çıktığında 6 dB kaybeder. Radarın kendi yankısı ise hedefe gidip geri dönmek zorundadır ve iki yolda da yayılır: uzaklık her iki katına çıktığında **12 dB** kaybeder, çünkü o dörtte birlik kaybı iki kez yaşar.",
+    s2thr: "Her alıcının kendi gürültüsünün içinden hâlâ seçebildiği en zayıf bir seviye vardır: **eşiği**, yani duyarlılığı. Bunun altında sinyal kaybolur. Bu yüzden her taraf, kendisine ulaşan sinyal kendi eşiğinin üzerinde kaldığı sürece ötekini tespit eder.",
     s2p2: "Bunun sonucu EH'nin temel taşlarından biridir. Dinleyen alıcıya ulaşan sinyal, radara yankı olarak dönenden çok daha güçlüdür; bu yüzden alıcı radarı genellikle, radarın alıcıyı taşıyan platformu görebildiği menzilden çok daha uzaktan duyar. Radar ikazını mümkün kılan bu **menzil avantajıdır**.",
     tryTitle: "kim kimi önce tespit eder",
     tryIntro: "Bir radar, üzerinde ED alıcısı bulunan bir platforma bakıyor. Grafik uzaklığa karşı iki seviyeyi gösterir: radar sinyalinin alıcıdaki seviyesi ve platformdan dönen yankının radardaki seviyesi. Eğrisi kendi eşiğinin üzerinde kaldığı sürece her taraf ötekini tespit eder. Sayılar örnek amaçlıdır; gerçekte ufuk da bir sınır koyar.",
@@ -102,7 +107,7 @@ const M = messages({
     t4: "Alıcının duyarlılığını, avantaj kaybolup radar önce görene kadar kötüleştirin (eşiği yükseltin). Avantaj bir doğa yasası değildir; yeterince duyarlı bir alıcı ister.",
     where: [
       "**Radar ikaz alıcıları** menzil avantajına dayanır: mürettebat, radar gördüğünü kullanabilecek duruma gelmeden önce kendisine bakıldığını öğrenir.",
-      "**ELINT ve ED platformları**, gözledikleri radarların kendilerini tespit edebileceği menzilin çok dışından dinler.",
+      "**ELINT platformları** (radarları incelemek için yavaş ve dikkatle yapılan ED) ve öteki **ED platformları**, gözledikleri radarların kendilerini tespit edebileceği menzilin çok dışından dinler.",
       "**Karıştırma** aynı asimetriden yararlanır: karıştırıcının sinyali tek yön, radarın yankısı gidiş dönüş yol alır. Karıştırma dersi bunun üzerine kurulur.",
     ],
     inSoftware: [
@@ -120,6 +125,7 @@ const M = messages({
     f2: "tek yön:      alınan güç ∝ 1 / R²     (uzaklık iki katına çıkınca −6 dB)",
     f3: "gidiş dönüş:  yankı gücü ∝ 1 / R⁴     (uzaklık iki katına çıkınca −12 dB)",
     f4: "Şekil: 10 GHz'te 100 kW'lık radar, 35 dB anten kazancı, 10 m² hedef, radar eşiği −105 dBm.",
+    f5: "Anten kazancı, antenin hüzmesinin baktığı yönde gücü ne kadar artırdığıdır. Hedef alanı (radar kesit alanı, RKA), hedefin radara ne kadar büyük göründüğüdür: değer büyüdükçe yankı güçlenir.",
   },
 });
 
@@ -173,7 +179,9 @@ function Body() {
       </Section>
 
       <Section title={m.s2}>
+        <P>{m.s2p0}</P>
         <P>{m.s2p1}</P>
+        <P>{m.s2thr}</P>
         <P>{m.s2p2}</P>
       </Section>
 
@@ -268,6 +276,7 @@ function Body() {
         <p className="whitespace-pre-wrap">{m.f2}</p>
         <p className="whitespace-pre-wrap">{m.f3}</p>
         <p>{m.f4}</p>
+        <p>{m.f5}</p>
       </Formula>
     </>
   );

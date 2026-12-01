@@ -21,7 +21,9 @@ const M = messages({
     dDutyD: "The share of time the radar is actually transmitting: pulse width divided by PRI. Often well under one percent.",
     s2: "What the two numbers give away",
     s2p1: "The **PRI sets how far the radar can look**. It has to wait for the echo before sending the next pulse; otherwise it cannot tell which pulse an echo belongs to. A wait of 1 ms covers about 150 km out and back. The **pulse width sets how finely it separates targets in range**: two targets closer together than the length of the pulse return one merged echo. A 1 µs pulse separates targets about 150 m apart.",
-    s2p2: "The pulse width also sets how much energy goes out. The radar's peak power is limited, so a longer pulse is the simple way to put more energy on a distant target. The average power is the peak power times the duty cycle. Put together: a long PRI with a long pulse suggests long-range search, a short PRI with a short pulse suggests tracking or fire control.",
+    s2p1b: "Here is what goes wrong with too short a wait. Say the radar fires every 1 ms and a target is 200 km away. Radio waves cover 300 km in a millisecond, so the echo needs 1.33 ms for the round trip. By then the next pulse has already gone out, so the echo arrives 0.33 ms *after* that pulse, and the radar reads it as a target at 50 km. It cannot tell the two cases apart. The farthest range where this cannot happen, 150 km for a 1 ms wait, is the **unambiguous range**. (150, not 300, because the signal goes out *and back*.)",
+    s2p2: "The pulse width also sets how much energy goes out. A distant echo is faint, and to be noticed it must carry enough energy. Energy is power times time, and the radar's peak power is limited, so a longer pulse is the simple way to put more energy on a distant target. The average power is the peak power times the duty cycle. Put together: a long PRI with a long pulse suggests long-range search, a short PRI with a short pulse suggests tracking or fire control.",
+    s2p3: "From outside we cannot see the radar's range or its resolution. What a listener *can* measure is the pulse width and the interval. Because both were chosen for the radar's job, they give a first guess at that job: long pulses with a long interval suggest search, short ones suggest tracking.",
     tryTitle: "pulse width and PRI",
     tryIntro: "The top strip is 5 ms of the pulse train at true scale. The middle strip shows how far the radar sees before the next pulse goes out, with a target at 320 km. The bottom strip shows the echoes of two targets 75 m apart.",
     figure: "A pulse train at true scale, a range strip with the unambiguous range and a target at 320 km, and the echoes of two close targets",
@@ -43,11 +45,11 @@ const M = messages({
     t1: "At the start the target at 320 km shows up at a wrong, closer range, because its echo returns after the next pulse has left. Lengthen the PRI until the radar sees it where it really is.",
     t2: "Make the two targets 75 m apart show as two separate echoes. See how short the pulse has to be: **range resolution comes from the pulse width**.",
     t3: "Set a PRI of 200 µs or less and a pulse of 0.5 µs or less. The radar now measures often and finely, but only sees a few tens of kilometres: the look of a **tracking radar**.",
-    t4: "Bring the duty cycle above 10%. See what it takes: a long pulse and a short PRI together. Most pulsed radars stay far below this, so their average power is a small fraction of their peak power.",
+    t4: "See why radars stay far below 10%: bring the duty cycle above it. It takes a long pulse and a short PRI together, so the transmitter is almost always on. Most pulsed radars stay far below this, so their average power is a small fraction of their peak power.",
     where: [
       "**Long-range search radars** tend to use PRIs of a few milliseconds and long pulses, to see hundreds of kilometres with enough energy.",
       "**Tracking and fire-control radars** tend to use short PRIs and short pulses: the target is close, and they want fine, frequent measurements.",
-      "**ES systems and radar warning receivers** use PW and PRI as two of the main features for telling one radar from another and for judging how dangerous it is.",
+      "**ES (electronic support) systems**, the receivers that listen to radars, and **radar warning receivers (RWR)**, which warn a crew, use PW and PRI as two of the main features for telling one radar from another and for judging how dangerous it is.",
     ],
     inSoftware: [
       "PW is measured on every pulse and stored with it. PRI is not: it is the difference between the arrival times of successive pulses from the same radar, so it exists only after pulses have been sorted.",
@@ -80,7 +82,9 @@ const M = messages({
     dDutyD: "Radarın gerçekten yayın yaptığı sürenin oranı: darbe genişliğinin PRI'a bölümü. Çoğu zaman yüzde birin epey altındadır.",
     s2: "İki sayı neyi ele verir",
     s2p1: "**PRI, radarın ne kadar uzağa bakabildiğini belirler.** Radar bir sonraki darbeyi göndermeden önce yankıyı beklemek zorundadır; yoksa gelen yankının hangi darbeye ait olduğunu ayırt edemez. 1 ms'lik bekleme, gidiş dönüş yaklaşık 150 km'yi karşılar. **Darbe genişliği ise hedefleri menzilde ne kadar ince ayırabildiğini belirler:** aralarındaki uzaklık darbenin boyundan kısa olan iki hedefin yankıları birleşir. 1 µs'lik darbe, yaklaşık 150 m arayla duran hedefleri ayırır.",
-    s2p2: "Darbe genişliği gönderilen enerjiyi de belirler. Radarın tepe gücü sınırlıdır; uzaktaki hedefe daha çok enerji ulaştırmanın kolay yolu darbeyi uzatmaktır. Ortalama güç, tepe gücün görev çevrimiyle çarpımıdır. Hepsi bir araya geldiğinde: uzun PRI ve uzun darbe uzun menzilli aramayı, kısa PRI ve kısa darbe takip ya da atış kontrolü düşündürür.",
+    s2p1b: "Bekleme çok kısa olursa ne olduğuna bakalım. Radar her 1 ms'de bir darbe atsın, hedef de 200 km uzakta olsun. Radyo dalgası bir milisaniyede 300 km yol alır; yankının gidip dönmesi 1,33 ms sürer. O sırada bir sonraki darbe çoktan çıkmıştır; yankı o darbeden 0,33 ms *sonra* gelir ve radar onu 50 km'deki bir hedef sanar. İki durumu birbirinden ayıramaz. Bunun olamayacağı en uzak menzile, 1 ms'lik beklemede 150 km'ye, **belirsizliksiz menzil** denir. (300 değil 150, çünkü sinyal gider *ve döner*.)",
+    s2p2: "Darbe genişliği gönderilen enerjiyi de belirler. Uzaktaki hedefin yankısı zayıftır; fark edilebilmesi için yeterli enerji taşıması gerekir. Enerji, güç çarpı süredir ve radarın tepe gücü sınırlıdır; uzaktaki hedefe daha çok enerji ulaştırmanın kolay yolu darbeyi uzatmaktır. Ortalama güç, tepe gücün görev çevrimiyle çarpımıdır. Hepsi bir araya geldiğinde: uzun PRI ve uzun darbe uzun menzilli aramayı, kısa PRI ve kısa darbe takip ya da atış kontrolü düşündürür.",
+    s2p3: "Radarın menzilini ya da çözünürlüğünü dışarıdan göremeyiz. Dinleyenin *ölçebildiği* şey darbe genişliği ve darbe aralığıdır. İkisi de radarın işine göre seçildiği için o iş hakkında ilk tahmini verir: uzun darbe ve uzun aralık aramayı, kısa olanlar takibi düşündürür.",
     tryTitle: "darbe genişliği ve PRI",
     tryIntro: "Üstteki şerit darbe katarının 5 ms'lik bölümünü gerçek ölçekte gösterir. Ortadaki şerit, radarın bir sonraki darbe çıkmadan önce ne kadar uzağı gördüğünü ve 320 km'deki bir hedefi gösterir. Alttaki şeritte 75 m arayla duran iki hedefin yankıları yer alır.",
     figure: "Gerçek ölçekte darbe katarı, belirsizliksiz menzili ve 320 km'deki hedefi gösteren menzil şeridi ve birbirine yakın iki hedefin yankıları",
@@ -102,11 +106,11 @@ const M = messages({
     t1: "Başlangıçta 320 km'deki hedef yanlış, daha yakın bir menzilde görünür; çünkü yankısı bir sonraki darbe çıktıktan sonra döner. PRI'ı, radar hedefi gerçek yerinde görene kadar uzatın.",
     t2: "75 m arayla duran iki hedefin yankılarını birbirinden ayırın. Darbenin ne kadar kısalması gerektiğine bakın: **menzil çözünürlüğünü darbe genişliği belirler**.",
     t3: "PRI'ı 200 µs ya da altına, darbeyi 0,5 µs ya da altına getirin. Radar artık sık ve ince ölçüm yapar, ama yalnızca birkaç on kilometreyi görür: **takip radarının** görünümü budur.",
-    t4: "Görev çevrimini %10'un üzerine çıkarın. Bunun için ne gerektiğine bakın: uzun darbe ve kısa PRI bir arada. Darbeli radarların çoğu bunun çok altında kalır; ortalama güçleri tepe güçlerinin küçük bir kesridir.",
+    t4: "Radarların neden %10'un çok altında kaldığını görün: görev çevrimini bunun üzerine çıkarın. Uzun darbe ve kısa PRI bir arada gerekir; verici neredeyse hep açık kalır. Darbeli radarların çoğu bunun çok altında kalır; ortalama güçleri tepe güçlerinin küçük bir kesridir.",
     where: [
       "**Uzun menzilli arama radarları** genellikle birkaç milisaniyelik PRI ve uzun darbe kullanır; yüzlerce kilometreyi yeterli enerjiyle görmek için.",
       "**Takip ve atış kontrol radarları** genellikle kısa PRI ve kısa darbe kullanır: hedef yakındır, ince ve sık ölçüm gerekir.",
-      "**ED sistemleri ve radar ikaz alıcıları**, bir radarı ötekinden ayırırken ve ne kadar tehlikeli olduğunu değerlendirirken PW ve PRI'ı temel özellikler arasında kullanır.",
+      "Radarları dinleyen **elektronik destek (ED) sistemleri** ve mürettebatı uyaran **radar ikaz alıcıları (RWR)**, bir radarı ötekinden ayırırken ve ne kadar tehlikeli olduğunu değerlendirirken PW ve PRI'ı temel özellikler arasında kullanır.",
     ],
     inSoftware: [
       "PW her darbede ölçülür ve darbeyle birlikte saklanır. PRI öyle değildir: aynı radarın art arda gelen darbelerinin varış zamanları arasındaki farktır, yani ancak darbeler ayrıştırıldıktan sonra ortaya çıkar.",
@@ -177,7 +181,9 @@ function Body() {
 
       <Section title={m.s2}>
         <P>{m.s2p1}</P>
+        <P>{m.s2p1b}</P>
         <P>{m.s2p2}</P>
+        <P>{m.s2p3}</P>
       </Section>
 
       <Try

@@ -13,8 +13,9 @@ const M = messages({
     s1p1: "The previous lesson followed the pulses of a single emitter. A real receiver never gives you that. It writes one record for every pulse it catches, whoever sent it, and hands the records over in order of arrival. The result is the **PDW stream**: the pulses of all emitters in the area, **interleaved** in one queue.",
     s1p2: "Each radar keeps its own rhythm, but the rhythms do not line up. Put three or four of them on one time axis and the regularity is gone: the gap between one record and the next looks random. No row says which emitter it belongs to.",
     s2: "Order appears when you look by another field",
-    s2p1: "The stream is only confusing along time. An emitter tends to keep its frequency and pulse width from pulse to pulse, and its direction changes slowly. Plot the same records as frequency against time, or angle of arrival against time, and each emitter becomes a **horizontal line of dots**. Counting the lines is a first guess at how many emitters are on the air.",
+    s2p1: "The stream is only confusing along time. An emitter tends to keep its frequency and pulse width from pulse to pulse, and its direction changes slowly. Plot the same records as frequency against time, or angle of arrival against time, and each emitter becomes a **horizontal line of dots**. Counting the lines is a first guess at how many emitters are on the air. That count matters: every later step, measuring each radar's PRI, naming it and judging how dangerous it is, starts from it.",
     s2p2: "No single field is enough. Two radars of the same type may share a frequency, and two emitters may lie in the same direction. That is why sorting uses several fields together.",
+    s2p3: "The horizontal line works for emitters that hold their frequency. Some radars change it from pulse to pulse on purpose, and their dots scatter up and down; later lessons show what that does. Sorting the stream into emitters, with exactly this kind of plot, is called **deinterleaving**, and it has its own lesson after the next one.",
     s3: "The stream is not clean",
     s3p1: "Some pulses never become records: when two pulses overlap in time the receiver usually measures only one of them, or measures a mixture, and weak pulses stay under the threshold. Some records have no real pulse behind them at all: noise, reflections and interference produce a few **spurious records**. In dense environments the rate can reach hundreds of thousands of records per second.",
     tryTitle: "one stream, four ways to look at it",
@@ -69,8 +70,9 @@ const M = messages({
     s1p1: "Önceki derste tek bir yayıcının darbelerini izlediniz. Gerçek alıcı size bunu hiçbir zaman vermez. Yakaladığı her darbe için, kim göndermiş olursa olsun bir kayıt yazar ve kayıtları varış sırasıyla iletir. Ortaya **DTK akışı** çıkar: bölgedeki bütün yayıcıların darbeleri tek kuyrukta, **iç içe geçmiş** halde.",
     s1p2: "Her radarın kendi ritmi vardır, ama bu ritimler birbirine denk gelmez. Üç dört radarı aynı zaman eksenine koyduğunuzda düzen kaybolur: bir kayıtla sonraki arasındaki süre rastgele görünür. Hiçbir satırda da kaydın hangi yayıcıya ait olduğu yazmaz.",
     s2: "Başka bir alana göre bakınca düzen ortaya çıkar",
-    s2p1: "Akış yalnızca zaman boyunca karışıktır. Yayıcı, frekansını ve darbe genişliğini genellikle darbeden darbeye korur; yönü de yavaş değişir. Aynı kayıtları zamana karşı frekans ya da zamana karşı geliş açısı olarak çizdiğinizde her yayıcı **yatay bir nokta dizisine** dönüşür. Dizileri saymak, ortamda kaç yayıcı bulunduğuna dair ilk tahmini verir.",
+    s2p1: "Akış yalnızca zaman boyunca karışıktır. Yayıcı, frekansını ve darbe genişliğini genellikle darbeden darbeye korur; yönü de yavaş değişir. Aynı kayıtları zamana karşı frekans ya da zamana karşı geliş açısı olarak çizdiğinizde her yayıcı **yatay bir nokta dizisine** dönüşür. Dizileri saymak, ortamda kaç yayıcı bulunduğuna dair ilk tahmini verir. Bu sayı önemlidir: her radarın PRI'ını ölçmek, onu adlandırmak ve ne kadar tehlikeli olduğunu değerlendirmek gibi sonraki adımların hepsi bu sayıdan başlar.",
     s2p2: "Tek bir alan yetmez. Aynı tipten iki radar aynı frekansı kullanabilir, iki yayıcı aynı yönde bulunabilir. Ayrıştırmanın birkaç alanı birlikte kullanmasının nedeni budur.",
+    s2p3: "Yatay dizi, frekansını koruyan yayıcılar için geçerlidir. Bazı radarlar frekansı darbeden darbeye bilerek değiştirir; onların noktaları aşağı yukarı dağılır. Bunun ne yaptığını sonraki dersler gösterecek. Akışı yayıcılara, tam da bu tür bir çizimle ayırmaya **darbe ayrıştırma** denir; bir sonrakinden sonraki derste ayrıca ele alınır.",
     s3: "Akış temiz değildir",
     s3p1: "Bazı darbeler hiç kayda dönüşmez: iki darbe zamanda üst üste geldiğinde alıcı çoğunlukla yalnızca birini ya da ikisinin karışımını ölçer, zayıf darbeler de eşiğin altında kalır. Bazı kayıtların arkasında ise gerçek bir darbe yoktur: gürültü, yansıma ve girişim az sayıda **sahte kayıt** üretir. Yoğun ortamlarda veri hızı saniyede yüz binlerce kayda ulaşabilir.",
     tryTitle: "tek akış, dört farklı bakış",
@@ -236,6 +238,7 @@ function Body() {
       <Section title={m.s2}>
         <P>{m.s2p1}</P>
         <P>{m.s2p2}</P>
+        <P>{m.s2p3}</P>
       </Section>
       <Section title={m.s3}>
         <P>{m.s3p1}</P>
